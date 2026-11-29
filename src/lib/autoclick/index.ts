@@ -45,6 +45,10 @@ const STEP_INTO_DELAY_MS = 500;
 
 /** Wachttijd ná een weiger-klik voordat we verifiëren of de banner echt weg is. */
 const VERIFY_DELAY_MS = 600;
+/** v0.4.20: na een step-into tot zo lang blijven controleren of het paneel dicht gaat. */
+const STEP_INTO_VERIFY_MS = 6_000;
+/** v0.4.20: na zo lang zonder resultaat de opslaanknop één keer opnieuw klikken. */
+const STEP_INTO_RECLICK_MS = 3_000;
 
 /**
  * Herlaadlus-rem voor de step-into-pass (v0.4.7).
@@ -135,6 +139,40 @@ function bannerStillPresent(el: Element): boolean {
 }
 
 /**
+ * v0.4.20 (altrosonno.it, Wix): na "Impostazioni" → "Salva" is de weigering
+ * opgeslagen en het paneel dicht, maar de eerste laag blijft soms staan als we
+ * vroeg klikken (Wix hydrateert de banner nog). Dan zoeken we in dezelfde
+ * banner een sluitknop (X) en klikken die: de keuze ligt al vast, sluiten
+ * verandert niets meer aan de toestemming. Alleen knoppen zonder zichtbare
+ * tekst of met een kruisje, zodat een "Accetta" of "OK" er nooit onder valt.
+ */
+const CLOSE_LABEL_RE = /(^|[\s_-])(close|dismiss|chiudi|schlie(ß|ss)en|fermer|cerrar|fechar|sluiten|zamknij|закрыть|κλείσιμο)([\s_-]|$)/i;
+const CLOSE_GLYPH_RE = /^[×✕✖╳xX]$/;
+
+function findCloseButtonNear(anchor: Element): HTMLElement | null {
+  let scope: Element | null = anchor.parentElement;
+  for (let depth = 0; scope && depth < 6; depth++, scope = scope.parentElement) {
+    const cands = scope.querySelectorAll<HTMLElement>('button, [role="button"]');
+    for (const el of Array.from(cands)) {
+      if (el === anchor || el.contains(anchor)) continue;
+      if (!bannerStillPresent(el)) continue;
+      const text = (el.innerText || el.textContent || '').trim();
+      if (text && !CLOSE_GLYPH_RE.test(text)) continue;
+      const hints = [
+        el.getAttribute('aria-label'),
+        el.getAttribute('title'),
+        el.getAttribute('data-hook'),
+        el.getAttribute('data-testid'),
+        el.id,
+        typeof el.className === 'string' ? el.className : '',
+      ].filter(Boolean).join(' ');
+      if (CLOSE_GLYPH_RE.test(text) || CLOSE_LABEL_RE.test(hints)) return el;
+    }
+  }
+  return null;
+}
+
+/**
  * v0.4.12: één regel voor de trace als laag 5 het opgeeft — zegt een
  * technische melder meteen óf er überhaupt een banner herkend is.
  */
@@ -217,6 +255,8 @@ export function startAutoClick(
     let verifying = false;
     let stepIntoClicked = false;
     let objectClicked = false;
+    /** v0.4.20: de step-into-knop (eerste laag), voor de controle na de klik. */
+    let stepIntoEl: HTMLElement | null = null;
     let throttleTimeoutId = 0;
     let pendingScan = false;
     // v0.3.2 (#154 hotfix): observer/timeoutId hier al declareren (i.p.v. pas
@@ -280,8 +320,36 @@ export function startAutoClick(
         verifying = true;
         const viaStepInto = stepIntoClicked;
         const viaObject = objectClicked;
-        window.setTimeout(() => {
-          const verified = !bannerStillPresent(reject);
+        const clickedAt = Date.now();
+        let reclicked = false;
+        const verifyStep = (): void => {
+          if (resolved) return;
+          let verified = !bannerStillPresent(reject);
+          // v0.4.20 (altrosonno.it, Wix): na een step-into sluit het paneel
+          // soms pas seconden later (banner nog niet gehydrateerd). Dan nog
+          // even blijven kijken; na 3 s één keer opnieuw klikken.
+          if (!verified && viaStepInto && Date.now() - clickedAt < STEP_INTO_VERIFY_MS) {
+            if (!reclicked && Date.now() - clickedAt > STEP_INTO_RECLICK_MS) {
+              reclicked = true;
+              try { clickElement(reject); } catch { /* volgende ronde */ }
+            }
+            window.setTimeout(verifyStep, 500);
+            return;
+          }
+          // v0.4.20: paneel weg, eerste laag nog in beeld → sluitknop.
+          if (verified && viaStepInto && stepIntoEl && bannerStillPresent(stepIntoEl)) {
+            const closeBtn = findCloseButtonNear(stepIntoEl);
+            if (closeBtn) {
+              try {
+                clickElement(closeBtn);
+                traceIso('click', `first layer still visible after save → closed via ${quoteText(closeBtn.getAttribute('aria-label') || 'close button')}`);
+              } catch (err) {
+                console.warn('[BannerBye] close click failed:', err);
+              }
+            } else {
+              verified = false;
+            }
+          }
           traceIso(
             'click',
             `clicked ${quoteText(buttonText)}${viaStepInto ? ' (after step-into)' : ''} → ${verified ? 'banner gone' : 'banner still visible'} (${Date.now() - startTime} ms)`,
@@ -294,7 +362,8 @@ export function startAutoClick(
             viaObject,
             elapsedMs: Date.now() - startTime,
           });
-        }, VERIFY_DELAY_MS);
+        };
+        window.setTimeout(verifyStep, VERIFY_DELAY_MS);
         return;
       }
 
@@ -329,6 +398,7 @@ export function startAutoClick(
       if (!stepInto) return;
 
       stepIntoClicked = true;
+      stepIntoEl = stepInto;
       markStepInto();
       traceIso('click', `no reject button yet → step-into ${quoteText((stepInto.innerText || stepInto.textContent || '').trim())}`);
       try {

@@ -463,6 +463,9 @@ export const AMBIGUOUS_REJECT_KEYWORDS: readonly string[] = [
   // Italiano
   'salva',
   'salva preferenze',
+  'salva impostazioni',
+  'salva le preferenze',
+  'salva selezione',
   // Русский (v0.4.15, rt.pornhub.com: tweede stap sluit af met
   // "Сохранить и Применить" — toggles staan daar standaard uit)
   'сохранить',
@@ -574,6 +577,14 @@ export const STEP_INTO_KEYWORDS: readonly string[] = [
   'più opzioni',
   'impostazioni cookie',
   'personalizza',
+  // v0.4.20 (altrosonno.it, Wix-consentbanner): alleen "Impostazioni" op de
+  // eerste laag; het paneel daarachter heeft toggles die standaard uit staan
+  // plus "Salva". Zelfde patroon als 'einstellungen' en 'paramètres'.
+  'impostazioni',
+  'impostazioni dei cookie',
+  'gestisci preferenze',
+  'gestisci le preferenze',
+  'gestisci cookie',
   // Ελληνικά (v0.4.3, 14 sep 2026 — zie REJECT_KEYWORDS-toelichting)
   'ρυθμίσεις',
   'ρυθμίσεις cookies',
