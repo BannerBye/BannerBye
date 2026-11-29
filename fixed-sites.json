@@ -105,6 +105,12 @@
       "reason": "\"Nur notwendige Cookies akzeptieren\" is the reject button; BannerBye now recognises it through the rule list, no update needed",
       "label": "keyword",
       "fixedAt": "2026-11-19"
+    },
+    {
+      "hostname": "altrosonno.it",
+      "reason": "Wix cookie banner with only \"Impostazioni\" on the first layer; BannerBye now opens the settings and saves with everything off, through the rule list, no update needed",
+      "label": "keyword",
+      "fixedAt": "2026-11-29"
     }
   ]
 }
