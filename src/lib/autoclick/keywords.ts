@@ -349,6 +349,47 @@ export const REJECT_KEYWORDS: readonly string[] = [
   'rexeitar todo',
   'не приймаю',
   'відхилити все',
+  // v0.4.21 — weigerknoppen, exacte tekst, overal herkend.
+  // Geoogst uit de vertaalbestanden van Klaro, tarteaucitron.js en
+  // orestbida/cookieconsent (scripts/keywords/harvest-cmp.py), gefilterd:
+  // geen accept-achtige tekst, geen 'meer informatie'-links.
+  'descartar todas',
+  'ich lehne ab',
+  'je refuse',
+  'ik weiger',
+  'odmawiam',
+  'rifiuto',
+  'elutasítom',
+  '我拒绝',
+  'denegar todas las cookies',
+  'tüm çerezleri yasaklayın',
+  'запретить использование cookies',
+  'noraidīt visas',
+  'refuzo të gjitha cookies',
+  '모두 거부',
+  'afvis alle cookies',
+  'odmietnuť všetky súbory cookie',
+  'zablokuj wszystkie pliki cookies',
+  'neka alla cookies',
+  'odmítnout všechny cookies',
+  'keela kõik küpsised',
+  'забрани всички',
+  'denega totes les galetes',
+  'すべてのクッキーを拒否する',
+  'weiger alle cookies',
+  'nekt alle informasjonskapsler',
+  'alles verwerfen',
+  'proíbe todos cookies',
+  'odbij sve kolačiće',
+  'respinge toate cookie-urile',
+  'rifiuta tutti i cookie',
+  'kiellä kaikki evästeet',
+  'atsisakyti visų slapukų',
+  'все відхилити',
+  'verbiete alle cookies',
+  'deny all cookies',
+  'tout rejeter',
+  'interdire totes los cookies',
 ];
 
 /**
@@ -476,6 +517,50 @@ export const AMBIGUOUS_REJECT_KEYWORDS: readonly string[] = [
   'подтвердить',
   'подтвердить выбор',
   'подтвердить мой выбор',
+  // v0.4.21 — losse werkwoorden (weigeren/opslaan): alleen binnen een cookiebanner.
+  // Geoogst uit de vertaalbestanden van Klaro, tarteaucitron.js en
+  // orestbida/cookieconsent (scripts/keywords/harvest-cmp.py), gefilterd:
+  // geen accept-achtige tekst, geen 'meer informatie'-links.
+  'odbij',
+  'avslå',
+  'rebutja',
+  'одбиј',
+  'afvis',
+  'renunță',
+  'απόρριπτω',
+  'refusi',
+  'hylkää',
+  'recusar',
+  'reddet',
+  'avböj',
+  '禁用',
+  'kaydet',
+  'saglabāt',
+  'enregistrar',
+  'ruaj',
+  '저장하기',
+  'gem',
+  'uložiť',
+  'zapisz',
+  'spara',
+  'uložit',
+  'salvesta',
+  'запазване',
+  'desar',
+  'mentés',
+  'حفظ',
+  '保存',
+  'lưu',
+  'lagre',
+  'späicheren',
+  'spremi',
+  'salvare',
+  'tallenna',
+  'išsaugoti',
+  'αποθήκευση',
+  'зберегти',
+  'sauvegarder les préférences',
+  'حفظ التفضيلات',
 ];
 
 /**
@@ -608,6 +693,54 @@ export const STEP_INTO_KEYWORDS: readonly string[] = [
   'управление файлами cookie',
   'больше опций',
   'дополнительные настройки',
+  // v0.4.21 — instellingenknoppen.
+  // Geoogst uit de vertaalbestanden van Klaro, tarteaucitron.js en
+  // orestbida/cookieconsent (scripts/keywords/harvest-cmp.py), gefilterd:
+  // geen accept-achtige tekst, geen 'meer informatie'-links.
+  'quiero elegir',
+  '让我来选',
+  'lassen sie mich wählen',
+  'laissez-moi choisir',
+  'me daissar causir',
+  'pozwól mi wybrać',
+  'laat me kiezen',
+  'deixe-me escolher',
+  'lasciatemi scegliere',
+  'let me choose',
+  'quero elixir',
+  'personalizar',
+  'kişiselleştirmek',
+  'персонализировать',
+  'pielāgot',
+  'personalizo',
+  '설정 변경',
+  'tilpas',
+  'prispôsobiť',
+  'personalizacja',
+  'personifiera',
+  'přizpůsobit',
+  'isikupärasta',
+  'ще избирам',
+  'personalitzar',
+  'beállítások',
+  'تخصيص',
+  'カスタマイズする',
+  'personaliseer',
+  'personaliser',
+  '个性化',
+  'personaliséieren',
+  'personaliziraj',
+  'personalizați',
+  'personoi',
+  'suasmeninkite',
+  'εξατομίκευση',
+  'налаштувати',
+  'personalisieren',
+  'personalize',
+  'gérer les préférences',
+  'einstellungen verwalten',
+  'gestionar preferencias',
+  'إدارة التفضيلات',
 ];
 
 /**
@@ -708,6 +841,181 @@ export const ATTRIBUTE_ACCEPT_GUARD_WORDS: readonly string[] = [
   'allow',
   'consent',
 ];
+
+/**
+ * v0.4.21 — taalonafhankelijke herkenning van de twee knoppen die achter
+ * bijna elke "verstopte" weigering zitten: "instellingen" (step-into) en
+ * "opslaan" (na het paneel). Zelfde gedachte als de reject-hints hierboven:
+ * cookiesoftware noemt knoppen in de code in het Engels, ook als de tekst op
+ * het scherm Italiaans of Grieks is. Aanleiding: altrosonno.it (Wix), waar
+ * `data-hook="consent-banner-settings-button"` en
+ * `"consent-banner-settings-save-button"` het hele verhaal vertelden.
+ *
+ * Losse woorden ('settings', 'save') zijn te generiek om alleen te staan:
+ * een woord-hint telt pas als hetzelfde element óók een cookie-contexttoken
+ * draagt (ATTRIBUTE_CONSENT_CONTEXT_TOKENS). De samengestelde COMPACT-hints
+ * zijn specifiek genoeg om zonder context te matchen. Daarnaast blijven de
+ * gewone vangrails gelden: zichtbaar, veilig om te klikken (geen link die
+ * wegnavigeert) en binnen een cookiebanner.
+ */
+export const ATTRIBUTE_CONSENT_CONTEXT_TOKENS: readonly string[] = [
+  'cookie',
+  'cookies',
+  'consent',
+  'cmp',
+  'gdpr',
+  'privacy',
+  'cookiebar',
+  'cookielaw',
+  'cky',
+  'cmplz',
+  'onetrust',
+  'ot',
+  'usercentrics',
+  'didomi',
+  'brlbs',
+];
+
+export const ATTRIBUTE_STEP_INTO_WORD_HINTS: readonly string[] = [
+  'settings',
+  'setting',
+  'preferences',
+  'preference',
+  'prefs',
+  'customize',
+  'customise',
+  'customization',
+  'manage',
+  'configure',
+  'personalize',
+  'personalise',
+];
+
+export const ATTRIBUTE_STEP_INTO_COMPACT_HINTS: readonly string[] = [
+  'cookiesettings',
+  'consentsettings',
+  'privacysettings',
+  'cookiepreferences',
+  'consentpreferences',
+  'privacypreferences',
+  'managecookies',
+  'manageconsent',
+  'managepreferences',
+  'managesettings',
+  'customizecookies',
+  'customiseconsent',
+  'customizeconsent',
+  'showsettings',
+  'opensettings',
+  'showpreferences',
+  'openpreferences',
+  'moreoptions',
+];
+
+// Bewust NIET 'apply': Wix noemt z'n accepteerknop
+// data-hook="consent-banner-apply-button" (gevonden met de testpagina's
+// van v0.4.21 — de eerste versie klikte daardoor op accepteren).
+export const ATTRIBUTE_SAVE_WORD_HINTS: readonly string[] = [
+  'save',
+  'confirm',
+  'submit',
+];
+
+export const ATTRIBUTE_SAVE_COMPACT_HINTS: readonly string[] = [
+  'savesettings',
+  'savepreferences',
+  'saveconsent',
+  'savechoices',
+  'savemychoices',
+  'saveselection',
+  'confirmchoices',
+  'confirmselection',
+  'confirmmychoices',
+  'settingssave',
+  'preferencessave',
+  'saveandclose',
+  'saveandexit',
+];
+
+/**
+ * Tokens die een knop uitsluiten als step-into- of opslaan-kandidaat: hij
+ * accepteert, sluit of weigert al (weigeren komt eerder aan de beurt).
+ * 'consent' staat hier bewust níét in — dat is juist contextwoord.
+ */
+const ATTRIBUTE_STEP_SAVE_EXCLUDE: readonly string[] = [
+  'accept',
+  'agree',
+  'allow',
+  'acceptall',
+  'allowall',
+  'close',
+  'dismiss',
+  'reject',
+  'decline',
+  'deny',
+  'refuse',
+];
+
+function attrCompactMatch(tokens: string[], raw: string, hints: readonly string[]): boolean {
+  const candidates = [raw.toLowerCase(), tokens.join('')].filter((s) => s.length > 0);
+  return hints.some((hint) => candidates.some((c) => c.includes(hint)));
+}
+
+function attrWordMatchWithContext(tokens: string[], words: readonly string[]): boolean {
+  if (tokens.some((t) => ATTRIBUTE_STEP_SAVE_EXCLUDE.includes(t))) return false;
+  // "confirm-all", "save-all": vaak accepteren in vermomming.
+  if (tokens.includes('all')) return false;
+  if (!tokens.some((t) => words.includes(t))) return false;
+  return tokens.some((t) => ATTRIBUTE_CONSENT_CONTEXT_TOKENS.includes(t));
+}
+
+/** v0.4.21: is dit (op grond van id/class/data-*) een "instellingen"-knop? */
+export function isStepIntoAttributeHint(tokens: string[], raw: string): boolean {
+  if (tokens.length === 0 && !raw) return false;
+  if (tokens.some((t) => ATTRIBUTE_STEP_SAVE_EXCLUDE.includes(t))) return false;
+  // Opslaan gaat voor: "settings-save" is een opslaanknop, geen step-into.
+  if (isSaveAttributeHint(tokens, raw)) return false;
+  return (
+    attrCompactMatch(tokens, raw, ATTRIBUTE_STEP_INTO_COMPACT_HINTS) ||
+    attrWordMatchWithContext(tokens, ATTRIBUTE_STEP_INTO_WORD_HINTS)
+  );
+}
+
+/** v0.4.21: is dit (op grond van id/class/data-*) een "opslaan"-knop? */
+export function isSaveAttributeHint(tokens: string[], raw: string): boolean {
+  if (tokens.length === 0 && !raw) return false;
+  if (tokens.some((t) => ATTRIBUTE_STEP_SAVE_EXCLUDE.includes(t))) return false;
+  return (
+    attrCompactMatch(tokens, raw, ATTRIBUTE_SAVE_COMPACT_HINTS) ||
+    attrWordMatchWithContext(tokens, ATTRIBUTE_SAVE_WORD_HINTS)
+  );
+}
+
+/**
+ * v0.4.21 — alleen als UITSLUITING bij de vormherkenning van het paneel
+ * (finder.ts findStructuralSaveButton): een knop wiens tekst hierop lijkt,
+ * is nooit "de enige opslaanknop". Een te ruime lijst kost hooguit een
+ * gemiste weigering, nooit een verkeerde klik. Substring, lowercase.
+ */
+export const ACCEPT_GUARD_FRAGMENTS: readonly string[] = [
+  'accept', 'akzept', 'accett', 'acept', 'aceit', 'aanvaard', 'akkoord',
+  'agree', 'allow', 'erlaub', 'zulassen', 'zustimm', 'einverstanden',
+  'consent', 'autoris', 'toestaan', 'alles toe', 'alle toe', 'ok', 'got it',
+  'godta', 'godkänn', 'godkend', 'hyväksy', 'sallin', 'kabul', 'zgadzam',
+  'akceptuj', 'zezwól', 'souhlas', 'přijm', 'súhlas', 'prijať', 'elfogad',
+  'engedélyez', 'accep', 'prihvat', 'sprejmi', 'принять', 'приня', 'соглас',
+  'разреш', 'прийня', 'погоджуюсь', 'αποδοχ', 'συμφων', 'αποδέχ', '同意',
+  '接受', '承諾', '許可', '동의', '수락', 'قبول', 'موافق', 'אישור', 'מסכים',
+  'स्वीकार', 'ยอมรับ', 'chấp nhận', 'đồng ý', 'terima', 'setuju', 'izinkan',
+];
+
+export function looksLikeAcceptText(text: string): boolean {
+  const lower = text.toLowerCase();
+  return ACCEPT_GUARD_FRAGMENTS.some((f) =>
+    // 'ok' alleen als los woord, anders matcht 'cookie'/'bookmark'.
+    f === 'ok' ? /(^|[^a-z])ok([^a-z]|$)/.test(lower) : lower.includes(f),
+  );
+}
 
 /**
  * Runtime-extensies vanuit remote rule-set (zie src/lib/rules/).

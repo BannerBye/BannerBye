@@ -43,6 +43,10 @@ import {
   containsRejectPhrase,
   hasCookieContext,
   isRejectAttributeHint,
+  isStepIntoAttributeHint,
+  isSaveAttributeHint,
+  looksLikeAcceptText,
+  ATTRIBUTE_ACCEPT_GUARD_WORDS,
 } from './keywords.ts';
 
 /** CSS-selector voor alle plausibel-klikbare elementen. */
@@ -214,6 +218,120 @@ export function findRejectButton(relaxContext = false): HTMLElement | null {
     if (relaxContext || isInCookieBanner(el)) return el;
   }
 
+  // PASS SAVE-ATTR (v0.4.21): een opslaanknop herkend aan id/class/data-*
+  // ("settings-save", "save-preferences"), in welke taal de tekst ook is.
+  // Alleen als er in hetzelfde paneel geen enkele (niet-vergrendelde)
+  // schakelaar aan staat — anders zou opslaan juist toestemming vastleggen.
+  for (const el of visibleEls) {
+    if (!isSafeToClick(el)) continue;
+    const { tokens, raw } = readAttributeTokens(el);
+    if (!isSaveAttributeHint(tokens, raw)) continue;
+    const scope = panelScope(el, relaxContext);
+    if (!scope) continue;
+    if (readToggles(scope).on === 0) return el;
+  }
+
+  // PASS SHAPE (v0.4.21): alleen ná een step-into of bezwaarklik. Een paneel
+  // met minstens één schakelaar, waarvan er geen enkele aan staat, en precies
+  // één knop die niet accepteert, sluit of verder doorklikt: dat is opslaan.
+  // Taalonafhankelijk; de controle achteraf (index.ts) kijkt of het werkte.
+  if (relaxContext) {
+    const shaped = findStructuralSaveButton(visibleEls);
+    if (shaped) return shaped;
+  }
+
+  return null;
+}
+
+/**
+ * v0.4.21: het paneel waar een knop in staat — de cookiebanner, anders het
+ * dichtstbijzijnde dialoogvenster. Na een step-into (relax) mag het ook een
+ * paneel zonder overlay zijn; dan nemen we de dichtstbijzijnde voorouder met
+ * minstens één schakelaar.
+ */
+function panelScope(el: HTMLElement, relax: boolean): HTMLElement | null {
+  const banner = findCookieBannerContainer(el);
+  if (banner) return banner;
+  const dialog = el.closest<HTMLElement>('[role="dialog"], dialog, [aria-modal="true"]');
+  if (dialog) return dialog;
+  if (!relax) return null;
+  let cur: HTMLElement | null = el.parentElement;
+  for (let i = 0; cur && i < 8; i++, cur = cur.parentElement) {
+    if (readToggles(cur).count > 0) return cur;
+  }
+  return null;
+}
+
+/**
+ * v0.4.21: telt de schakelaars in een paneel. "Aan" = aangevinkt én niet
+ * vergrendeld; de altijd-aan-schakelaar voor noodzakelijke cookies is bijna
+ * altijd disabled en telt dus niet mee. Verborgen <input>s tellen wél: veel
+ * CMP's verstoppen de echte checkbox achter een gestyled label.
+ */
+export function readToggles(scope: ParentNode): { count: number; on: number } {
+  let count = 0;
+  let on = 0;
+  const els = scope.querySelectorAll<HTMLElement>(
+    'input[type="checkbox"], [role="switch"], [role="checkbox"]',
+  );
+  for (const el of Array.from(els)) {
+    count++;
+    const checked =
+      (el instanceof HTMLInputElement && el.checked) ||
+      el.getAttribute('aria-checked') === 'true';
+    const locked =
+      (el instanceof HTMLInputElement && el.disabled) ||
+      el.getAttribute('aria-disabled') === 'true';
+    if (checked && !locked) on++;
+  }
+  return { count, on };
+}
+
+const CLOSE_ATTR_RE = /(^|[\s_-])(close|dismiss)([\s_-]|$)/i;
+const CLOSE_GLYPH_RE = /^[×✕✖╳xX]$/;
+
+function isToggleLike(el: HTMLElement): boolean {
+  const role = el.getAttribute('role');
+  if (role === 'switch' || role === 'checkbox' || role === 'tab') return true;
+  if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) return true;
+  if (el.querySelector('input[type="checkbox"], [role="switch"]')) return true;
+  // Uitklapknoppen voor een categorie ("Analytics ▾") zijn geen opslaanknop.
+  if (el.hasAttribute('aria-expanded')) return true;
+  return false;
+}
+
+/**
+ * v0.4.21 — vormherkenning: zie PASS SHAPE in findRejectButton().
+ * Groepeert zichtbare, veilige knoppen per paneel en geeft de enige
+ * overgebleven kandidaat terug als dat paneel aan de voorwaarden voldoet.
+ */
+function findStructuralSaveButton(visibleEls: HTMLElement[]): HTMLElement | null {
+  const byScope = new Map<HTMLElement, HTMLElement[]>();
+  for (const el of visibleEls) {
+    if (!isSafeToClick(el)) continue;
+    if (isToggleLike(el)) continue;
+    const scope = panelScope(el, true);
+    if (!scope) continue;
+    const list = byScope.get(scope) ?? [];
+    list.push(el);
+    byScope.set(scope, list);
+  }
+  for (const [scope, els] of byScope) {
+    const t = readToggles(scope);
+    if (t.count === 0 || t.on > 0) continue;
+    const remaining = els.filter((el) => {
+      const text = readLabel(el);
+      const { tokens, raw } = readAttributeTokens(el);
+      if (text && looksLikeAcceptText(text)) return false;
+      if (tokens.some((tok) => ATTRIBUTE_ACCEPT_GUARD_WORDS.includes(tok) && tok !== 'consent')) return false;
+      if (CLOSE_GLYPH_RE.test(text) || CLOSE_ATTR_RE.test(raw) || CLOSE_ATTR_RE.test(el.getAttribute('aria-label') ?? '')) return false;
+      if (!text) return false; // icoonknoppen: te onzeker om blind te klikken
+      if (text.length > 40) return false;
+      if (isStepIntoText(text) || isStepIntoAttributeHint(tokens, raw)) return false;
+      return true;
+    });
+    if (remaining.length === 1) return remaining[0] ?? null;
+  }
   return null;
 }
 
@@ -248,6 +366,12 @@ const ATTRIBUTE_HINT_SOURCES = [
   'data-type',
   'data-cookieconsent',
   'data-consent',
+  // v0.4.21: Wix zet alles in data-hook (consent-banner-settings-button).
+  'data-hook',
+  'data-test-id',
+  'data-automation-id',
+  'data-tid',
+  'data-name',
 ];
 
 /**
@@ -343,6 +467,14 @@ export function findStepIntoButton(): HTMLElement | null {
     const text = readLabel(el);
     if (!text) continue;
     if (isStepIntoText(text) && isInCookieBanner(el)) return el;
+  }
+  // v0.4.21: dezelfde knop, maar herkend aan id/class/data-* in plaats van
+  // aan de tekst — werkt in elke taal (Wix: data-hook="…-settings-button").
+  for (const el of walkClickables(document)) {
+    if (!isVisible(el)) continue;
+    if (!isSafeToClick(el)) continue;
+    const { tokens, raw } = readAttributeTokens(el);
+    if (isStepIntoAttributeHint(tokens, raw) && isInCookieBanner(el)) return el;
   }
   return null;
 }

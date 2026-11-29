@@ -13,6 +13,8 @@ import { usercentricsHandler } from './usercentrics.ts';
 import { onetrustHandler } from './onetrust.ts';
 import { cookiebotHandler } from './cookiebot.ts';
 import { trustarcHandler } from './trustarc.ts';
+import { wixHandler } from './wix.ts';
+import { shopifyHandler } from './shopify.ts';
 
 export type { CmpHandler } from './types.ts';
 export { didomiHandler } from './didomi.ts';
@@ -20,6 +22,8 @@ export { usercentricsHandler } from './usercentrics.ts';
 export { onetrustHandler } from './onetrust.ts';
 export { cookiebotHandler } from './cookiebot.ts';
 export { trustarcHandler } from './trustarc.ts';
+export { wixHandler } from './wix.ts';
+export { shopifyHandler } from './shopify.ts';
 
 /**
  * Volledige lijst met handlers, in evaluatie-volgorde.
@@ -39,4 +43,8 @@ export const handlers: readonly CmpHandler[] = [
   onetrustHandler,
   cookiebotHandler,
   trustarcHandler,
+  // v0.4.21: Wix-banner via consentPolicyManager (taalonafhankelijk).
+  wixHandler,
+  // v0.4.21: Shopify-banner zonder weigerknop, via de Customer Privacy API.
+  shopifyHandler,
 ];

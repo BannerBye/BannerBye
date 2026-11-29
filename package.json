@@ -17,7 +17,7 @@
     "postinstall": "wxt prepare",
     "tcf:sample": "node --experimental-strip-types scripts/tcf-sample.ts",
     "tcf:verify": "node --experimental-strip-types scripts/tcf-verify.ts",
-    "test:unit": "node --experimental-strip-types scripts/tests/test-0419.ts"
+    "test:unit": "node --experimental-strip-types scripts/tests/test-0419.ts && node --experimental-strip-types scripts/tests/test-0421.ts"
   },
   "dependencies": {
     "@duckduckgo/autoconsent": "^16.39.0",
