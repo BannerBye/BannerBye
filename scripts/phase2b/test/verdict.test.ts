@@ -96,3 +96,23 @@ test('freeletics-mail: geruststellende duiding verdwijnt als Robin moet kijken',
   assert.equal(safeExplanation('Opgelost, niets te doen.', fine), 'Opgelost, niets te doen.');
   assert.equal(safeExplanation('De weigerknop werkt hier niet.', needs), 'De weigerknop werkt hier niet.');
 });
+
+test('v4: newtab (23 nov) is geen website → not-a-bug zonder Robin', () => {
+  const v = decideVerdict({ base: 'not_a_website' });
+  assert.equal(v.ticket, 'not-a-bug');
+  assert.equal(v.needsRobin, false);
+});
+
+test('v4: niet gereproduceerd na alle pogingen → not-a-bug met verzoek opnieuw te melden', () => {
+  const v = decideVerdict({ base: 'not_reproduced' });
+  assert.equal(v.ticket, 'not-a-bug');
+  assert.equal(v.needsRobin, false);
+});
+
+test('v4: muur bewezen door de verkenning → not-a-bug, maar een lus blijft een bug', () => {
+  assert.equal(decideVerdict({ base: 'auto_confirmed' }).ticket, 'not-a-bug');
+  assert.equal(decideVerdict({ base: 'auto_confirmed', extension: extStill }).needsRobin, false);
+  const loop = decideVerdict({ base: 'auto_confirmed', extension: extLoop });
+  assert.equal(loop.ticket, 'investigating');
+  assert.equal(loop.needsRobin, true);
+});

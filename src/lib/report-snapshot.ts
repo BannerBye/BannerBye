@@ -123,14 +123,18 @@ export function scrubLabel(text: string): string {
  */
 export function scrubPath(pathname: string): string {
   if (!pathname || !pathname.startsWith('/')) return '/';
-  const parts = pathname.split('/').map((seg) => {
-    if (!seg) return seg;
+  const parts = pathname.split('/').map((raw) => {
+    if (!raw) return raw;
+    // v0.4.21: eerst decoderen. "/%C3%BCbersetzung/" (de.pons.com) leek door
+    // de percent-codering een token van 17 tekens met cijfers en werd '*'.
+    let seg = raw;
+    try { seg = decodeURIComponent(raw); } catch { /* ongeldige codering: zo laten */ }
     if (/[@=]/.test(seg)) return '*';
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg)) return '*';
     if (/^\d{4,}$/.test(seg)) return '*';
     if (seg.length >= 16 && /\d/.test(seg) && /[a-z]/i.test(seg) && !/[-_]/.test(seg.slice(1, -1))) return '*';
     if (seg.length >= 24 && /^[A-Za-z0-9_-]+$/.test(seg) && /\d/.test(seg)) return '*';
-    return seg;
+    return raw;
   });
   const out = parts.join('/').replace(/\/{2,}/g, '/');
   return out.length > MAX_PATH ? out.slice(0, MAX_PATH) : out;
