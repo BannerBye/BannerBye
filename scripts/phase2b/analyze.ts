@@ -98,6 +98,16 @@ import {
 } from './claude.ts';
 import { checkWithExtension, extensionPath } from './extcheck.ts';
 import {
+  isNotAWebsite,
+  resolveMaskedPath,
+  exploreRefuseRoutes,
+  decideAutoClose,
+  NOTE_NOT_A_WEBSITE,
+  NOTE_NOT_REPRODUCED,
+  type Exploration,
+  type AutoCloseDecision,
+} from './autoresolve.ts';
+import {
   decideVerdict,
   safeExplanation,
   type BaseKind,
@@ -176,6 +186,10 @@ interface HostResult {
   refuseRoute?: RefuseRouteCheck;
   /** v3: knoppen van de eerste laag als het bewijs een step-into-paneel is. */
   firstLayerTexts?: string[];
+  /** v4: melding van een browserpagina, niet bezocht. */
+  notWebsite?: boolean;
+  /** v4: verkenning door autoresolve.ts bij een twijfelachtige muur/accept-only. */
+  autoResolve?: { exploration: Exploration; decision: AutoCloseDecision; secondCheck: 'none' | 'found' | 'unsure' };
 }
 
 type Outcome =
@@ -191,7 +205,10 @@ type Outcome =
   | { kind: 'error'; message: string }
   | { kind: 'unknown'; reason: string }
   | { kind: 'misclassified'; claimed: 'wall' | 'accept_only'; button: string; reason: string }
-  | { kind: 'unverified_close'; claimed: 'wall' | 'accept_only'; reason: string };
+  | { kind: 'unverified_close'; claimed: 'wall' | 'accept_only'; reason: string }
+  | { kind: 'not_a_website' }
+  | { kind: 'not_reproduced'; attempts: number }
+  | { kind: 'auto_confirmed'; claimed: 'wall' | 'accept_only'; reason: string };
 
 // ---------------------------------------------------------------------------
 // Config
@@ -438,6 +455,26 @@ async function analyzeHost(browser: Browser, work: HostWork, attempt: number): P
     };
   }
 
+  // v4: meldingen van een browserpagina (newtab, extensions) niet bezoeken.
+  if (isNotAWebsite(host)) {
+    return {
+      host, work, visits: [], detection: null, source: 'none', wallFromTrace, snapshotHadBanner, notWebsite: true,
+      classification: { ...empty, category: 'unknown', reason: 'Geen website: gemeld vanaf een browserpagina.' },
+    };
+  }
+
+  // v4: de extensie vervangt tokenachtige padsegmenten door '*'. Bij een
+  // percent-encoded segment (de.pons.com, /%C3%BCbersetzung/) ging dat mis en
+  // gaf het pad een 404. Probeer de segmenten die de site zelf gebruikt.
+  if (work.path && work.path.includes('*')) {
+    const ua = reporterIsMobile(work.ua) === 'iphone' ? UA_IPHONE : reporterIsMobile(work.ua) === 'android' ? UA_ANDROID : UA_DESKTOP;
+    const p = await resolveMaskedPath(browser, host, safePath(work.path), ua).catch(() => work.path!);
+    if (p && p !== work.path) {
+      console.log(`   gemaskeerd pad ${work.path} → ${p}`);
+      work = { ...work, path: p };
+    }
+  }
+
   const visits: Visit[] = [];
   for (const step of buildPlan(work, attempt)) {
     const v = await visit(browser, host, step.path, step.profile);
@@ -605,8 +642,20 @@ function describeOutcome(o: Outcome, r: HostResult): { outcome: string; todo: st
         outcome: `${o.claimed === 'wall' ? 'MOGELIJK BETAALMUUR' : 'MOGELIJK ACCEPT-ONLY'} — NIET BEVESTIGD. De tweede controle kon niet bevestigen dat er geen weigerroute is (${o.reason}). Ticket blijft open; niets gesloten.`,
         todo: `site zelf openen (https://${r.host}${safePath(r.work.path)}) en kijken of er echt geen weigerknop is`,
       };
+    case 'not_a_website':
+      return { outcome: 'GEEN WEBSITE — gemeld vanaf een browserpagina (nieuw tabblad, extensies e.d.). Niet bezocht. Ticket op not-a-bug.', todo: 'niets' };
+    case 'not_reproduced':
+      return {
+        outcome: `NIET GEREPRODUCEERD — na ${o.attempts} pogingen in verschillende profielen geen banner gezien en geen snapshot van de melder. Ticket op not-a-bug met het verzoek opnieuw te melden; een nieuwe melding opent het vanzelf.`,
+        todo: 'niets',
+      };
+    case 'auto_confirmed':
+      return {
+        outcome: `${o.claimed === 'wall' ? 'BETAALMUUR' : 'ACCEPT-ONLY'} — BEWEZEN DOOR VERKENNING. ${o.reason}. Ticket op not-a-bug.`,
+        todo: 'niets',
+      };
     default:
-      return { outcome: `ONBEKEND — ${o.reason}`, todo: 'korte blik' };
+      return { outcome: `ONBEKEND — ${(o as { reason?: string }).reason ?? ''}`, todo: 'korte blik' };
   }
 }
 
@@ -853,12 +902,15 @@ async function main(): Promise<void> {
   let humanCount = 0;
   let retryCount = 0;
   const verdicts: Verdict[] = [];
+  // v4: aparte browser voor de verkenning, alleen gestart als het nodig is.
+  let exploreBrowser: Browser | undefined;
   for (const r of results) {
     const liveHere = autoLive.filter((p) => p.hostname === r.host);
     const reviewHere = needsReview.filter((p) => p.hostname === r.host);
     const rejectedHere = rejected.filter((p) => p.hostname === r.host);
     let outcome: Outcome;
-    if (r.denied) outcome = { kind: 'unknown', reason: r.classification.reason };
+    if (r.notWebsite) outcome = { kind: 'not_a_website' };
+    else if (r.denied) outcome = { kind: 'unknown', reason: r.classification.reason };
     else if (liveHere.length) outcome = { kind: 'live', keywords: liveHere };
     else if (reviewHere.length) outcome = { kind: 'review', keywords: reviewHere };
     else if (rejectedHere.length) outcome = { kind: 'rejected', keywords: rejectedHere };
@@ -869,9 +921,11 @@ async function main(): Promise<void> {
     else if (r.source === 'none') {
       const attempt = r.work.attempt ?? 1;
       if (r.error && attempt < RETRY_MAX_ATTEMPTS) outcome = { kind: 'retry', attempt, nextInHours: 6 };
-      else if (r.error) outcome = { kind: 'error', message: r.error };
       else if (attempt < RETRY_MAX_ATTEMPTS) outcome = { kind: 'retry', attempt, nextInHours: 6 };
-      else outcome = { kind: 'needs_human', attempts: attempt };
+      // v4: na alle pogingen in verschillende profielen nooit een banner en
+      // geen snapshot → niet gereproduceerd. Ticket dicht met een verzoek om
+      // opnieuw te melden; een nieuwe melding opent het vanzelf weer.
+      else outcome = { kind: 'not_reproduced', attempts: attempt };
     } else outcome = { kind: 'unknown', reason: r.classification.reason };
 
     // v3: een ticket sluiten (not-a-bug) mag alleen na een onafhankelijke
@@ -893,12 +947,46 @@ async function main(): Promise<void> {
       });
       console.log(`   tweede controle (${claimed}): ${r.refuseRoute.result} — ${r.refuseRoute.reason}`);
     }
-    const verdict: Verdict = decideVerdict({ base: outcome.kind as BaseKind, refuseRoute: r.refuseRoute, extension: r.extension });
+    let verdict: Verdict = decideVerdict({ base: outcome.kind as BaseKind, refuseRoute: r.refuseRoute, extension: r.extension });
     if ((outcome.kind === 'wall' || outcome.kind === 'accept_only') && verdict.ticket !== 'not-a-bug') {
       const rr = r.refuseRoute;
       outcome = rr && rr.result === 'found'
         ? { kind: 'misclassified', claimed: outcome.kind, button: rr.button, reason: rr.reason }
         : { kind: 'unverified_close', claimed: outcome.kind, reason: rr?.reason || (r.extension?.loop ? 'herlaadlus met de extensie' : 'niet uitgevoerd') };
+    }
+
+    // v4: twijfel bij muur/accept-only → zelf verkennen in plaats van Robin
+    // vragen. Zie autoresolve.ts voor de regels; twijfel sluit nooit.
+    if ((outcome.kind === 'unverified_close' || outcome.kind === 'misclassified') && !r.extension?.loop) {
+      const claimed = outcome.claimed;
+      const prof = (r.visits.find((v) => v.bannerVisible && v.profileObj) ?? r.visits.find((v) => v.profileObj))?.profileObj;
+      const url = r.visits.find((v) => v.bannerVisible)?.url ?? `https://${r.host}${safePath(r.work.path)}`;
+      if (prof) {
+        try {
+          exploreBrowser ??= await chromium.launch({ args: ['--no-sandbox'] });
+          const exploration = await exploreRefuseRoutes(exploreBrowser, url, prof);
+          let secondCheck: 'none' | 'found' | 'unsure' = 'unsure';
+          if (exploration.ran) {
+            const rr2 = await verifyRefuseRoute({
+              hostname: r.host,
+              claimed,
+              buttonTexts: exploration.labels,
+              bannerSnippet: r.detection?.bannerTextSnippet ?? '',
+              pageLang: r.detection?.pageLang ?? r.work.lang ?? '',
+            });
+            secondCheck = rr2.result;
+          }
+          const decision = decideAutoClose({ claimed, exploration, secondCheck, loop: false });
+          r.autoResolve = { exploration, decision, secondCheck };
+          console.log(`   verkenning: ${exploration.ran ? `${exploration.tried.length} knop(pen) geopend, route ${exploration.route.found ? `"${exploration.route.label}"` : 'geen'}${exploration.probe ? `, proef: ${exploration.probe}` : ''}` : `mislukt (${exploration.error})`} · tweede controle ${secondCheck} → ${decision.close ? 'DICHT' : 'open'}: ${decision.reason}`);
+          if (decision.close) {
+            outcome = { kind: 'auto_confirmed', claimed, reason: decision.reason };
+            verdict = decideVerdict({ base: 'auto_confirmed', extension: r.extension });
+          }
+        } catch (err) {
+          console.warn('[analyze] verkenning faalde:', err);
+        }
+      }
     }
     verdicts.push(verdict);
 
@@ -929,10 +1017,22 @@ async function main(): Promise<void> {
           await setHostStatus(redis, r.host, 'investigating', 'We could not reproduce this yet and will retry automatically.');
           break;
         }
-        case 'needs_human':
-          humanCount++;
+        case 'not_a_website':
+          await setHostStatus(redis, r.host, 'not-a-bug', NOTE_NOT_A_WEBSITE);
           await clearRetry(redis, r.host);
-          await setHostStatus(redis, r.host, 'investigating', 'Queued for a manual look.');
+          break;
+        case 'not_reproduced':
+          await setHostStatus(redis, r.host, 'not-a-bug', NOTE_NOT_REPRODUCED);
+          await clearRetry(redis, r.host);
+          break;
+        case 'auto_confirmed':
+          if (verdict.ticket === 'not-a-bug') {
+            await setHostStatus(redis, r.host, 'not-a-bug', outcome.claimed === 'wall' ? 'wall' : 'accept-only');
+          } else {
+            humanCount++;
+            await setHostStatus(redis, r.host, 'investigating', 'Under investigation.');
+          }
+          await clearRetry(redis, r.host);
           break;
         default:
           humanCount++;
@@ -951,6 +1051,10 @@ async function main(): Promise<void> {
     }
     if (verdict.needsRobin && (described.todo === 'niets' || described.todo.startsWith('niets'))) {
       described.todo = 'korte blik: de pijplijn kon dit niet bewijzen';
+    }
+    if (r.autoResolve && !r.autoResolve.decision.close) {
+      described.outcome = `${described.outcome} Verkenning: ${r.autoResolve.decision.reason}.`;
+      if (r.autoResolve.exploration.probe === 'gone') described.todo = 'BannerBye mist hier een weigerroute die wél werkt: keyword of host-regel toevoegen';
     }
     const reporter = describeReporter(r.work);
     const tried = describeVisits(r);
@@ -981,6 +1085,8 @@ async function main(): Promise<void> {
       urgent: verdict.needsRobin,
     });
   }
+
+  if (exploreBrowser) await exploreBrowser.close().catch(() => undefined);
 
   // Mail aan Robin — altijd, maar nu met een onderwerp dat zegt of hij iets moet doen.
   try {
