@@ -822,13 +822,13 @@ export function normalize(text: string): string {
   return text
     .toLowerCase()
     // v0.4.19: typografische apostrof ("Je n’accepte rien") = gewone.
-    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[‘’ʼ]/g, "'")
     .replace(/\s+/g, ' ')
     .trim()
     // v0.4.19: sierpijlen voor of na het label ("Continuer sans accepter →",
     // francetvinfo.fr) horen niet bij de tekst.
-    .replace(/^[\u2192\u203a\u00bb\u2794\u279c>]+\s*/, '')
-    .replace(/\s*[\u2192\u203a\u00bb\u2794\u279c>]+$/, '');
+    .replace(/^[→›»➔➜>]+\s*/, '')
+    .replace(/\s*[→›»➔➜>]+$/, '');
 }
 
 /**
@@ -862,6 +862,24 @@ export function containsRejectPhrase(text: string): boolean {
 }
 
 /**
+ * v0.4.21 (sslplus.de, melding 5 dec 2026): exacte match, maar een streepje
+ * telt als spatie. De knop heette "Cookie Einstellungen" terwijl de lijst
+ * alleen "cookie-einstellungen" kende, dus de tussenstap werd nooit genomen.
+ * Alleen voor step-into en ambigue knoppen: die klikken we pas binnen een
+ * herkende cookiebanner (isInCookieBanner), dus de bredere match kan daar
+ * geen formulier buiten de banner raken.
+ */
+function foldHyphens(text: string): string {
+  return text.replace(/[-‐‑]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function matchesHyphenFolded(normalized: string, list: readonly string[]): boolean {
+  if (list.includes(normalized)) return true;
+  const folded = foldHyphens(normalized);
+  return list.some((k) => foldHyphens(k) === folded);
+}
+
+/**
  * Returns true als de tekst exact één van de AMBIGUE reject-keywords is.
  * Caller moet dan zelf nog `isInCookieBanner()` checken voor we klikken.
  */
@@ -869,8 +887,8 @@ export function isAmbiguousRejectText(text: string): boolean {
   const normalized = normalize(text);
   if (!normalized) return false;
   return (
-    AMBIGUOUS_REJECT_KEYWORDS.includes(normalized) ||
-    remoteAmbiguousKeywords.includes(normalized)
+    matchesHyphenFolded(normalized, AMBIGUOUS_REJECT_KEYWORDS) ||
+    matchesHyphenFolded(normalized, remoteAmbiguousKeywords)
   );
 }
 
@@ -892,8 +910,8 @@ export function isStepIntoText(text: string): boolean {
   const normalized = normalize(text);
   if (!normalized) return false;
   return (
-    STEP_INTO_KEYWORDS.includes(normalized) ||
-    remoteStepIntoKeywords.includes(normalized)
+    matchesHyphenFolded(normalized, STEP_INTO_KEYWORDS) ||
+    matchesHyphenFolded(normalized, remoteStepIntoKeywords)
   );
 }
 

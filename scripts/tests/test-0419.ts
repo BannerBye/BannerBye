@@ -3,7 +3,7 @@
  *   node --experimental-strip-types scripts/tests/test-0419.ts
  */
 import assert from 'node:assert/strict';
-import { isObjectText, isRejectText, isAmbiguousRejectText } from '../../src/lib/autoclick/keywords.ts';
+import { isObjectText, isRejectText, isAmbiguousRejectText, isStepIntoText } from '../../src/lib/autoclick/keywords.ts';
 import { nextReasks } from '../../src/lib/reask.ts';
 import { REASK_MIN_GAP_MS, REASK_TTL_MS, REASK_CAP } from '../../src/lib/types.ts';
 
@@ -25,6 +25,15 @@ for (const t of ['Continua senza accettare', 'Weiter ohne Einwilligung', 'Doorga
 }
 // …maar betalen blijft nooit een weigerknop.
 assert.equal(isRejectText('Rifiuta e Sostienici'), false);
+
+// v0.4.21 (sslplus.de): een streepje telt als spatie bij step-into en ambigu.
+for (const t of ['Cookie Einstellungen', 'Cookie-Einstellungen', 'Einstellungen Speichern']) {
+  assert.equal(isStepIntoText(t) || isAmbiguousRejectText(t), true, t);
+}
+// …maar de accept-knop van dezelfde banner blijft buiten schot.
+for (const t of ['Alle Cookies akzeptieren', 'Alle-Cookies akzeptieren']) {
+  assert.equal(isStepIntoText(t) || isAmbiguousRejectText(t) || isRejectText(t), false, t);
+}
 
 // Vraag-opnieuw-teller.
 const t0 = 1_800_000_000_000;
