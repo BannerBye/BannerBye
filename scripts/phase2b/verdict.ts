@@ -27,6 +27,10 @@
  * Twijfel, een mislukte controle of een ontbrekende controle telt nooit als
  * bewijs voor "niets aan de hand".
  *
+ * V4 (5 dec 2026): drie uitkomsten mogen zonder Robin dicht, omdat ze wél
+ * bewezen zijn: geen website, niet gereproduceerd na alle herhaalpogingen,
+ * en een muur of accept-only die autoresolve.ts volledig heeft verkend.
+ *
  * Getest in test/verdict.test.ts. Wijzig deze regels niet zonder daar een
  * geval bij te zetten.
  */
@@ -64,7 +68,13 @@ export type BaseKind =
   | 'retry'
   | 'needs_human'
   | 'error'
-  | 'unknown';
+  | 'unknown'
+  /** v4: melding van een browserpagina (newtab e.d.), geen website. */
+  | 'not_a_website'
+  /** v4: na alle herhaalpogingen, in alle profielen, nooit een banner en geen snapshot. */
+  | 'not_reproduced'
+  /** v4: muur of accept-only, bewezen door autoresolve.ts (volledige verkenning, zie decideAutoClose). */
+  | 'auto_confirmed';
 
 export interface VerdictInput {
   base: BaseKind;
@@ -99,6 +109,17 @@ export function decideVerdict(input: VerdictInput): Verdict {
       return { kind: 'live', ticket: 'fixed', needsRobin: loop, confirmedBroken: loop };
     case 'retry':
       return { kind: 'retry', ticket: 'investigating', needsRobin: false, confirmedBroken: false };
+    case 'not_a_website':
+      return { kind: 'not_a_website', ticket: 'not-a-bug', needsRobin: false, confirmedBroken: false };
+    case 'not_reproduced':
+      // Geen bewijs van een bug na drie pogingen in verschillende profielen.
+      // De melder krijgt een uitleg met het verzoek opnieuw te melden; een
+      // nieuwe melding opent het ticket vanzelf weer.
+      return { kind: 'not_reproduced', ticket: 'not-a-bug', needsRobin: false, confirmedBroken: false };
+    case 'auto_confirmed':
+      // Een lus blijft altijd een bug (zelfde regel als bij wall/accept_only).
+      if (loop) return { kind: 'auto_confirmed', ticket: 'investigating', needsRobin: true, confirmedBroken: true };
+      return { kind: 'auto_confirmed', ticket: 'not-a-bug', needsRobin: false, confirmedBroken: false };
     case 'wall':
     case 'accept_only': {
       const rr = input.refuseRoute;
