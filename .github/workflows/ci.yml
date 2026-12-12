@@ -46,6 +46,11 @@ jobs:
       - name: TCF string against the IAB reference decoder
         run: pnpm tcf:verify
 
+      - name: Taalpakket — vangrails en steekproef per taal
+        run: |
+          pnpm langpack:check
+          pnpm test:unit
+
       - name: Build all targets
         run: pnpm build:all
 
