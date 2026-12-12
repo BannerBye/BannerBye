@@ -1,0 +1,297 @@
+{
+  "_doc": "Kernset per taal: de knopteksten die de grote CMP's (OneTrust, Cookiebot, CookieScript, Didomi, Usercentrics, CookieYes, Complianz) in hun standaardvertaling gebruiken, plus de gangbare varianten. reject = altijd veilig om te klikken. ambiguous = opslaan/bevestigen, alleen in cookie-context. stepInto = opent het instellingenpaneel. accept = botsingscontrole: geen enkel reject/ambiguous-woord mag hier gelijk aan zijn.",
+  "pl": {
+    "reject": ["odrzuć", "odrzuć wszystko", "odrzuć wszystkie pliki cookie", "odrzuć wszystkie cookies", "odrzuć pliki cookie", "odmów", "odmów wszystkich", "odmawiam", "nie zgadzam się", "tylko niezbędne", "tylko niezbędne pliki cookie", "akceptuj tylko niezbędne", "zaakceptuj tylko niezbędne", "zezwól tylko na niezbędne", "kontynuuj bez akceptacji", "kontynuuj bez zgody", "odrzuć opcjonalne pliki cookie", "nie akceptuję"],
+    "ambiguous": ["zapisz", "zapisz i zamknij", "zapisz ustawienia", "zapisz preferencje", "zapisz wybór", "zapisz moje wybory", "zapisz zmiany", "potwierdź", "potwierdź wybór", "potwierdź moje wybory", "zatwierdź", "zatwierdź wybór"],
+    "stepInto": ["ustawienia", "ustawienia plików cookie", "ustawienia cookie", "ustawienia prywatności", "dostosuj", "zarządzaj", "zarządzaj preferencjami", "zarządzaj ustawieniami", "zarządzaj plikami cookie", "więcej opcji", "preferencje", "preferencje plików cookie", "pokaż szczegóły"],
+    "accept": ["akceptuj", "akceptuję", "zaakceptuj", "akceptuj wszystkie", "zaakceptuj wszystkie", "akceptuj wszystko", "zaakceptuj wszystko", "zgadzam się", "zgoda", "zezwól", "zezwól na wszystkie", "zezwól na wybór", "zaakceptuj wybrane", "rozumiem", "ok"]
+  },
+  "cs": {
+    "reject": ["odmítnout", "odmítnout vše", "odmítnout všechny", "odmítnout všechny cookies", "odmítnout cookies", "zamítnout", "zamítnout vše", "nesouhlasím", "pouze nezbytné", "pouze nezbytné cookies", "přijmout pouze nezbytné", "povolit pouze nezbytné", "pokračovat bez souhlasu", "pokračovat bez přijetí"],
+    "ambiguous": ["uložit", "uložit a zavřít", "uložit nastavení", "uložit předvolby", "uložit výběr", "uložit mé volby", "potvrdit", "potvrdit výběr", "potvrdit mé volby"],
+    "stepInto": ["nastavení", "nastavení cookies", "nastavení souborů cookie", "přizpůsobit", "spravovat", "spravovat předvolby", "spravovat nastavení", "další možnosti", "předvolby", "zobrazit podrobnosti"],
+    "accept": ["přijmout", "přijmout vše", "přijmout všechny", "souhlasím", "povolit vše", "povolit všechny", "povolit výběr", "rozumím", "ok"]
+  },
+  "sk": {
+    "reject": ["odmietnuť", "odmietnuť všetko", "odmietnuť všetky", "odmietnuť všetky cookies", "zamietnuť", "zamietnuť všetko", "nesúhlasím", "iba nevyhnutné", "len nevyhnutné", "prijať iba nevyhnutné", "povoliť iba nevyhnutné", "pokračovať bez súhlasu", "pokračovať bez prijatia"],
+    "ambiguous": ["uložiť", "uložiť a zavrieť", "uložiť nastavenia", "uložiť predvoľby", "uložiť výber", "potvrdiť", "potvrdiť výber", "potvrdiť moje voľby"],
+    "stepInto": ["nastavenia", "nastavenia cookies", "nastavenia súborov cookie", "prispôsobiť", "spravovať", "spravovať predvoľby", "ďalšie možnosti", "predvoľby", "zobraziť podrobnosti"],
+    "accept": ["prijať", "prijať všetko", "prijať všetky", "súhlasím", "povoliť všetko", "povoliť všetky", "povoliť výber", "rozumiem", "ok"]
+  },
+  "sl": {
+    "reject": ["zavrni", "zavrni vse", "zavrni vse piškotke", "zavrni piškotke", "ne strinjam se", "samo nujni", "samo nujni piškotki", "sprejmi samo nujne", "dovoli samo nujne", "nadaljuj brez sprejetja"],
+    "ambiguous": ["shrani", "shrani in zapri", "shrani nastavitve", "shrani izbiro", "potrdi", "potrdi izbiro", "potrdi moje izbire"],
+    "stepInto": ["nastavitve", "nastavitve piškotkov", "prilagodi", "upravljaj", "upravljaj nastavitve", "več možnosti", "nastavitve zasebnosti"],
+    "accept": ["sprejmi", "sprejmi vse", "strinjam se", "dovoli vse", "dovoli izbiro", "razumem", "v redu", "ok"]
+  },
+  "hr": {
+    "reject": ["odbij", "odbij sve", "odbij sve kolačiće", "odbij kolačiće", "ne slažem se", "samo nužni", "samo nužni kolačići", "prihvati samo nužne", "dopusti samo nužne", "nastavi bez prihvaćanja"],
+    "ambiguous": ["spremi", "spremi i zatvori", "spremi postavke", "spremi odabir", "spremi moje izbore", "potvrdi", "potvrdi odabir", "potvrdi moje izbore"],
+    "stepInto": ["postavke", "postavke kolačića", "prilagodi", "upravljaj", "upravljaj postavkama", "upravljanje kolačićima", "više opcija", "postavke privatnosti"],
+    "accept": ["prihvati", "prihvati sve", "prihvaćam", "slažem se", "dopusti sve", "dopusti odabir", "razumijem", "u redu", "ok"]
+  },
+  "sr": {
+    "reject": ["odbij", "odbij sve", "odbij sve kolačiće", "odbaci sve", "ne slažem se", "samo neophodni", "samo neophodni kolačići", "prihvati samo neophodne", "nastavi bez prihvatanja"],
+    "ambiguous": ["sačuvaj", "sačuvaj i zatvori", "sačuvaj podešavanja", "sačuvaj izbor", "potvrdi", "potvrdi izbor"],
+    "stepInto": ["podešavanja", "podešavanja kolačića", "prilagodi", "upravljaj", "upravljaj podešavanjima", "više opcija"],
+    "accept": ["prihvati", "prihvati sve", "prihvatam", "slažem se", "dozvoli sve", "razumem", "u redu", "ok"]
+  },
+  "sr-Cyrl": {
+    "reject": ["одбиј", "одбиј све", "одбиј све колачиће", "одбаци све", "не слажем се", "само неопходни", "само неопходни колачићи", "прихвати само неопходне", "настави без прихватања"],
+    "ambiguous": ["сачувај", "сачувај и затвори", "сачувај подешавања", "сачувај избор", "потврди", "потврди избор"],
+    "stepInto": ["подешавања", "подешавања колачића", "прилагоди", "управљај", "управљај подешавањима", "више опција"],
+    "accept": ["прихвати", "прихвати све", "прихватам", "слажем се", "дозволи све", "разумем", "у реду", "ок"]
+  },
+  "bs": {
+    "reject": ["odbij", "odbij sve", "odbij sve kolačiće", "samo neophodni", "samo neophodni kolačići", "prihvati samo neophodne", "ne slažem se"],
+    "ambiguous": ["spremi", "sačuvaj", "spremi i zatvori", "sačuvaj postavke", "spremi postavke", "potvrdi", "potvrdi odabir"],
+    "stepInto": ["postavke", "postavke kolačića", "prilagodi", "upravljaj postavkama"],
+    "accept": ["prihvati", "prihvati sve", "prihvatam", "slažem se", "dozvoli sve", "u redu", "ok"]
+  },
+  "mk": {
+    "reject": ["одбиј", "одбиј ги сите", "одбиј ги сите колачиња", "само неопходни", "само неопходни колачиња", "прифати само неопходни", "не се согласувам"],
+    "ambiguous": ["зачувај", "зачувај и затвори", "зачувај поставки", "потврди", "потврди избор"],
+    "stepInto": ["поставки", "поставки за колачиња", "прилагоди", "управувај со поставки"],
+    "accept": ["прифати", "прифати ги сите", "се согласувам", "дозволи ги сите", "во ред", "ок"]
+  },
+  "bg": {
+    "reject": ["отхвърли", "отхвърли всички", "отхвърляне на всички", "отказ", "откажи всички", "не приемам", "не съм съгласен", "само необходимите", "само задължителните", "приемам само необходимите", "приеми само необходимите", "продължи без приемане", "отхвърли бисквитките"],
+    "ambiguous": ["запази", "запази и затвори", "запази настройките", "запази избора", "потвърди", "потвърди избора", "потвърди моя избор"],
+    "stepInto": ["настройки", "настройки на бисквитките", "персонализирай", "управление", "управление на настройките", "управлявай предпочитанията", "още опции", "предпочитания"],
+    "accept": ["приеми", "приемам", "приеми всички", "приемам всички", "съгласен съм", "разреши всички", "разреши избраните", "разбрах", "ок"]
+  },
+  "ro": {
+    "reject": ["respinge", "respinge tot", "respinge toate", "respinge toate cookie-urile", "refuză", "refuză tot", "refuz", "nu sunt de acord", "doar cele necesare", "doar necesare", "acceptă doar cele necesare", "permite doar cele necesare", "continuă fără a accepta", "continuă fără acceptare", "resping toate"],
+    "ambiguous": ["salvează", "salvează și închide", "salvează setările", "salvează preferințele", "salvează selecția", "confirmă", "confirmă selecția", "confirmă alegerile mele"],
+    "stepInto": ["setări", "setări cookie", "setări cookie-uri", "personalizează", "gestionează", "gestionează preferințele", "gestionează setările", "mai multe opțiuni", "preferințe"],
+    "accept": ["acceptă", "accept", "acceptă tot", "acceptă toate", "accept toate", "sunt de acord", "permite toate", "permite selecția", "am înțeles", "ok"]
+  },
+  "hu": {
+    "reject": ["elutasítás", "elutasítom", "összes elutasítása", "mind elutasítása", "az összes elutasítása", "elutasítom mindet", "nem fogadom el", "nem értek egyet", "csak a szükségesek", "csak a szükséges sütik", "csak a szükségesek elfogadása", "csak szükséges", "folytatás elfogadás nélkül"],
+    "ambiguous": ["mentés", "mentés és bezárás", "beállítások mentése", "kiválasztás mentése", "választásom mentése", "megerősítés", "választás megerősítése", "választásaim megerősítése"],
+    "stepInto": ["beállítások", "süti beállítások", "cookie beállítások", "testreszabás", "kezelés", "beállítások kezelése", "preferenciák kezelése", "további lehetőségek", "részletek"],
+    "accept": ["elfogadom", "elfogadás", "összes elfogadása", "mind elfogadása", "elfogadom mindet", "egyetértek", "összes engedélyezése", "kiválasztottak engedélyezése", "rendben", "ok"]
+  },
+  "el": {
+    "reject": ["απόρριψη", "απορρίπτω", "απόρριψη όλων", "απορρίπτω όλα", "άρνηση", "άρνηση όλων", "δεν συμφωνώ", "μόνο τα απαραίτητα", "μόνο απαραίτητα", "αποδοχή μόνο των απαραίτητων", "συνέχεια χωρίς αποδοχή"],
+    "ambiguous": ["αποθήκευση", "αποθήκευση και κλείσιμο", "αποθήκευση ρυθμίσεων", "αποθήκευση επιλογών", "επιβεβαίωση", "επιβεβαίωση επιλογών"],
+    "stepInto": ["ρυθμίσεις", "ρυθμίσεις cookies", "ρυθμίσεις cookie", "προσαρμογή", "διαχείριση", "διαχείριση προτιμήσεων", "περισσότερες επιλογές", "προτιμήσεις"],
+    "accept": ["αποδοχή", "αποδέχομαι", "αποδοχή όλων", "αποδέχομαι όλα", "συμφωνώ", "επιτρέψτε όλα", "εντάξει", "ok"]
+  },
+  "tr": {
+    "reject": ["reddet", "tümünü reddet", "hepsini reddet", "tüm çerezleri reddet", "reddediyorum", "kabul etmiyorum", "sadece gerekli", "yalnızca gerekli", "sadece gerekli çerezler", "yalnızca gerekli çerezler", "sadece gerekli olanları kabul et", "yalnızca gerekli olanları kabul et", "kabul etmeden devam et"],
+    "ambiguous": ["kaydet", "kaydet ve kapat", "ayarları kaydet", "tercihleri kaydet", "seçimi kaydet", "seçimlerimi kaydet", "onayla", "seçimi onayla", "seçimlerimi onayla"],
+    "stepInto": ["ayarlar", "çerez ayarları", "özelleştir", "yönet", "tercihleri yönet", "ayarları yönet", "çerezleri yönet", "daha fazla seçenek", "tercihler"],
+    "accept": ["kabul et", "kabul ediyorum", "tümünü kabul et", "hepsini kabul et", "tümüne izin ver", "seçime izin ver", "anladım", "tamam", "ok"]
+  },
+  "ru": {
+    "reject": ["отклонить", "отклонить все", "отказаться", "не принимать", "только необходимые", "продолжить без принятия"],
+    "ambiguous": ["сохранить", "сохранить и закрыть", "сохранить настройки", "подтвердить", "подтвердить выбор"],
+    "stepInto": ["настройки", "настройки cookie", "настроить", "управление настройками", "больше опций"],
+    "accept": ["принять", "принять все", "принимаю", "согласен", "разрешить все", "понятно", "ок"]
+  },
+  "uk": {
+    "reject": ["відхилити", "відхилити все", "відхилити всі", "відхилити всі файли cookie", "відмовитися", "не приймаю", "не погоджуюсь", "лише необхідні", "тільки необхідні", "прийняти лише необхідні", "прийняти тільки необхідні", "продовжити без прийняття"],
+    "ambiguous": ["зберегти", "зберегти і закрити", "зберегти та закрити", "зберегти налаштування", "зберегти вибір", "підтвердити", "підтвердити вибір", "підтвердити мій вибір"],
+    "stepInto": ["налаштування", "налаштування cookie", "налаштування файлів cookie", "налаштувати", "керувати", "керувати налаштуваннями", "більше опцій", "параметри"],
+    "accept": ["прийняти", "прийняти все", "прийняти всі", "приймаю", "погоджуюсь", "дозволити все", "дозволити вибране", "зрозуміло", "ок"]
+  },
+  "lt": {
+    "reject": ["atmesti", "atmesti viską", "atmesti visus", "atmesti visus slapukus", "atsisakyti", "nesutinku", "tik būtini", "tik būtini slapukai", "priimti tik būtinus", "leisti tik būtinus", "tęsti nepriimant"],
+    "ambiguous": ["išsaugoti", "išsaugoti ir uždaryti", "išsaugoti nustatymus", "išsaugoti pasirinkimą", "patvirtinti", "patvirtinti pasirinkimą", "patvirtinti mano pasirinkimus"],
+    "stepInto": ["nustatymai", "slapukų nustatymai", "tinkinti", "valdyti", "valdyti nuostatas", "tvarkyti nustatymus", "daugiau parinkčių", "nuostatos"],
+    "accept": ["priimti", "priimti viską", "priimti visus", "sutinku", "leisti visus", "leisti pasirinktus", "supratau", "gerai", "ok"]
+  },
+  "lv": {
+    "reject": ["noraidīt", "noraidīt visu", "noraidīt visas", "noraidīt visas sīkdatnes", "atteikties", "nepiekrītu", "tikai nepieciešamās", "tikai nepieciešamās sīkdatnes", "pieņemt tikai nepieciešamās", "atļaut tikai nepieciešamās", "turpināt bez piekrišanas"],
+    "ambiguous": ["saglabāt", "saglabāt un aizvērt", "saglabāt iestatījumus", "saglabāt izvēli", "apstiprināt", "apstiprināt izvēli", "apstiprināt manu izvēli"],
+    "stepInto": ["iestatījumi", "sīkdatņu iestatījumi", "pielāgot", "pārvaldīt", "pārvaldīt preferences", "pārvaldīt iestatījumus", "vairāk iespēju", "preferences"],
+    "accept": ["pieņemt", "pieņemt visu", "pieņemt visas", "piekrītu", "atļaut visas", "atļaut izvēlētās", "sapratu", "labi", "ok"]
+  },
+  "et": {
+    "reject": ["keeldu", "keeldu kõigist", "keeldu kõigest", "keeldun", "lükka tagasi", "lükka kõik tagasi", "ei nõustu", "ainult vajalikud", "ainult vajalikud küpsised", "nõustu ainult vajalikega", "luba ainult vajalikud", "jätka nõustumata"],
+    "ambiguous": ["salvesta", "salvesta ja sulge", "salvesta seaded", "salvesta valik", "salvesta eelistused", "kinnita", "kinnita valik", "kinnita minu valikud"],
+    "stepInto": ["seaded", "küpsiste seaded", "kohanda", "halda", "halda eelistusi", "halda seadeid", "rohkem valikuid", "eelistused"],
+    "accept": ["nõustu", "nõustun", "nõustu kõigiga", "nõustun kõigiga", "luba kõik", "luba valitud", "sain aru", "ok"]
+  },
+  "fi": {
+    "reject": ["hylkää", "hylkää kaikki", "hylkää kaikki evästeet", "kieltäydy", "kieltäydy kaikista", "en hyväksy", "vain välttämättömät", "vain välttämättömät evästeet", "hyväksy vain välttämättömät", "salli vain välttämättömät", "jatka hyväksymättä"],
+    "ambiguous": ["tallenna", "tallenna ja sulje", "tallenna asetukset", "tallenna valinnat", "tallenna valintani", "vahvista", "vahvista valinnat", "vahvista valintani"],
+    "stepInto": ["asetukset", "evästeasetukset", "mukauta", "hallitse", "hallitse asetuksia", "hallitse evästeitä", "lisää vaihtoehtoja", "valinnat"],
+    "accept": ["hyväksy", "hyväksyn", "hyväksy kaikki", "hyväksyn kaikki", "salli kaikki", "salli valinta", "selvä", "ok"]
+  },
+  "sv": {
+    "reject": ["avvisa", "avvisa alla", "avvisa allt", "avböj", "avböj alla", "neka", "neka alla", "jag godkänner inte", "endast nödvändiga", "bara nödvändiga", "endast nödvändiga cookies", "acceptera endast nödvändiga", "tillåt endast nödvändiga", "fortsätt utan att acceptera"],
+    "ambiguous": ["spara", "spara och stäng", "spara inställningar", "spara val", "spara mina val", "bekräfta", "bekräfta val", "bekräfta mina val"],
+    "stepInto": ["inställningar", "cookieinställningar", "anpassa", "hantera", "hantera inställningar", "hantera preferenser", "fler alternativ", "preferenser"],
+    "accept": ["acceptera", "acceptera alla", "godkänn", "godkänn alla", "jag godkänner", "tillåt alla", "tillåt urval", "jag förstår", "ok"]
+  },
+  "da": {
+    "reject": ["afvis", "afvis alle", "afvis alt", "afslå", "afslå alle", "jeg accepterer ikke", "kun nødvendige", "kun nødvendige cookies", "accepter kun nødvendige", "tillad kun nødvendige", "fortsæt uden at acceptere"],
+    "ambiguous": ["gem", "gem og luk", "gem indstillinger", "gem valg", "gem mine valg", "bekræft", "bekræft valg", "bekræft mine valg"],
+    "stepInto": ["indstillinger", "cookieindstillinger", "tilpas", "administrer", "administrer indstillinger", "administrer præferencer", "flere muligheder", "præferencer"],
+    "accept": ["accepter", "accepter alle", "acceptér alle", "jeg accepterer", "tillad alle", "tillad valg", "forstået", "ok"]
+  },
+  "nb": {
+    "reject": ["avvis", "avvis alle", "avslå", "avslå alle", "jeg godtar ikke", "bare nødvendige", "kun nødvendige", "kun nødvendige informasjonskapsler", "godta kun nødvendige", "tillat kun nødvendige", "fortsett uten å godta"],
+    "ambiguous": ["lagre", "lagre og lukk", "lagre innstillinger", "lagre valg", "lagre mine valg", "bekreft", "bekreft valg", "bekreft mine valg"],
+    "stepInto": ["innstillinger", "innstillinger for informasjonskapsler", "tilpass", "administrer", "administrer innstillinger", "administrer preferanser", "flere alternativer", "preferanser"],
+    "accept": ["godta", "godta alle", "aksepter", "aksepter alle", "jeg godtar", "tillat alle", "tillat utvalg", "forstått", "ok"]
+  },
+  "is": {
+    "reject": ["hafna", "hafna öllu", "hafna öllum", "aðeins nauðsynlegar", "aðeins nauðsynlegar vafrakökur", "samþykkja aðeins nauðsynlegar", "ég samþykki ekki"],
+    "ambiguous": ["vista", "vista og loka", "vista stillingar", "vista val", "staðfesta", "staðfesta val"],
+    "stepInto": ["stillingar", "stillingar vafrakaka", "sérsníða", "stjórna stillingum"],
+    "accept": ["samþykkja", "samþykkja allt", "samþykkja allar", "ég samþykki", "leyfa allt", "allt í lagi", "ok"]
+  },
+  "ga": {
+    "reject": ["diúltaigh", "diúltaigh do gach ceann", "diúltaigh don iomlán", "riachtanach amháin", "glac le fianáin riachtanacha amháin"],
+    "ambiguous": ["sábháil", "sábháil agus dún", "sábháil socruithe", "deimhnigh", "deimhnigh rogha"],
+    "stepInto": ["socruithe", "socruithe fianán", "saincheap", "bainistigh socruithe"],
+    "accept": ["glac", "glac le gach ceann", "glac leis an iomlán", "ceadaigh gach ceann", "ceart go leor", "ok"]
+  },
+  "mt": {
+    "reject": ["irrifjuta", "irrifjuta kollox", "irrifjuta kull cookie", "dawk meħtieġa biss", "aċċetta dawk meħtieġa biss"],
+    "ambiguous": ["issejvja", "ikkonferma", "ikkonferma l-għażla"],
+    "stepInto": ["settings", "issettjar", "personalizza", "immaniġġja l-preferenzi"],
+    "accept": ["aċċetta", "aċċetta kollox", "naqbel", "ippermetti kollox", "ok"]
+  },
+  "ca": {
+    "reject": ["rebutja", "rebutjar", "rebutja-ho tot", "rebutjar-ho tot", "rebutja totes", "rebutjar totes", "denega", "no accepto", "només les necessàries", "només necessàries", "accepta només les necessàries", "continua sense acceptar", "continuar sense acceptar"],
+    "ambiguous": ["desa", "desar", "desa i tanca", "desa la configuració", "desa les preferències", "desa la selecció", "guarda", "confirma", "confirmar", "confirma la selecció", "confirma les meves opcions"],
+    "stepInto": ["configuració", "configuració de galetes", "personalitza", "personalitzar", "gestiona", "gestiona les preferències", "gestionar preferències", "més opcions", "preferències"],
+    "accept": ["accepta", "acceptar", "accepto", "accepta-ho tot", "acceptar-ho tot", "accepta totes", "acceptar totes", "permet-les totes", "permet la selecció", "d'acord", "entesos", "ok"]
+  },
+  "eu": {
+    "reject": ["ukatu", "ukatu dena", "ukatu guztiak", "baztertu", "baztertu guztiak", "ez dut onartzen", "beharrezkoak soilik", "onartu beharrezkoak soilik", "jarraitu onartu gabe"],
+    "ambiguous": ["gorde", "gorde eta itxi", "gorde ezarpenak", "gorde hautapena", "berretsi", "berretsi hautapena"],
+    "stepInto": ["ezarpenak", "cookie ezarpenak", "pertsonalizatu", "kudeatu", "kudeatu hobespenak", "aukera gehiago", "hobespenak"],
+    "accept": ["onartu", "onartu guztiak", "onartu dena", "onartzen dut", "baimendu guztiak", "ados", "ok"]
+  },
+  "gl": {
+    "reject": ["rexeitar", "rexeitar todo", "rexeitar todas", "rexeita todo", "non acepto", "só as necesarias", "aceptar só as necesarias", "continuar sen aceptar"],
+    "ambiguous": ["gardar", "gardar e pechar", "gardar configuración", "gardar preferencias", "confirmar", "confirmar selección"],
+    "stepInto": ["configuración", "configuración de cookies", "personalizar", "xestionar", "xestionar preferencias", "máis opcións", "preferencias"],
+    "accept": ["aceptar", "aceptar todo", "aceptar todas", "acepto", "permitir todas", "de acordo", "ok"]
+  },
+  "pt": {
+    "reject": ["rejeitar", "rejeitar tudo", "rejeitar todos", "rejeitar todas", "rejeitar todos os cookies", "recusar", "recusar tudo", "recusar todos", "não aceito", "não concordo", "apenas necessários", "apenas os necessários", "somente necessários", "apenas cookies necessários", "aceitar apenas necessários", "aceitar apenas os necessários", "aceitar somente os necessários", "permitir apenas necessários", "continuar sem aceitar", "negar", "negar tudo"],
+    "ambiguous": ["guardar", "salvar", "guardar e fechar", "salvar e fechar", "guardar definições", "guardar preferências", "salvar preferências", "salvar configurações", "guardar seleção", "salvar seleção", "confirmar", "confirmar seleção", "confirmar as minhas escolhas", "confirmar minhas escolhas"],
+    "stepInto": ["definições", "definições de cookies", "configurações", "configurações de cookies", "personalizar", "gerir", "gerenciar", "gerir preferências", "gerenciar preferências", "gerenciar cookies", "mais opções", "preferências"],
+    "accept": ["aceitar", "aceito", "aceitar tudo", "aceitar todos", "aceitar todas", "concordo", "permitir todos", "permitir tudo", "permitir seleção", "entendi", "ok"]
+  },
+  "es": {
+    "reject": ["rechazar", "rechazar todo", "rechazar todas", "rechazar todas las cookies", "rechazarlas todas", "denegar", "denegar todo", "no acepto", "solo necesarias", "sólo necesarias", "solo las necesarias", "aceptar solo necesarias", "aceptar solo las necesarias", "aceptar sólo las necesarias", "permitir solo necesarias", "continuar sin aceptar"],
+    "ambiguous": ["guardar", "guardar y cerrar", "guardar configuración", "guardar preferencias", "guardar selección", "guardar mis preferencias", "confirmar", "confirmar selección", "confirmar mis preferencias", "confirmar mis opciones"],
+    "stepInto": ["configuración", "configurar", "configuración de cookies", "configurar cookies", "personalizar", "gestionar", "gestionar preferencias", "administrar preferencias", "más opciones", "preferencias"],
+    "accept": ["aceptar", "acepto", "aceptar todo", "aceptar todas", "aceptar todas las cookies", "de acuerdo", "permitir todas", "permitir selección", "entendido", "ok"]
+  },
+  "fr": {
+    "reject": ["refuser", "tout refuser", "refuser tout", "refuser tous", "refuser tous les cookies", "je refuse", "rejeter", "tout rejeter", "rejeter tout", "uniquement nécessaires", "seulement les nécessaires", "accepter uniquement les cookies nécessaires", "continuer sans accepter", "non merci"],
+    "ambiguous": ["enregistrer", "enregistrer et fermer", "enregistrer les paramètres", "enregistrer mes choix", "enregistrer mes préférences", "sauvegarder", "valider", "valider mes choix", "confirmer", "confirmer mes choix", "confirmer la sélection"],
+    "stepInto": ["paramètres", "paramétrer", "paramétrer les cookies", "personnaliser", "gérer", "gérer les préférences", "gérer mes préférences", "gérer les cookies", "plus d'options", "préférences", "en savoir plus et personnaliser"],
+    "accept": ["accepter", "j'accepte", "tout accepter", "accepter tout", "accepter et fermer", "accepter tous les cookies", "autoriser tous", "autoriser la sélection", "d'accord", "ok", "compris"]
+  },
+  "it": {
+    "reject": ["rifiuta", "rifiuta tutto", "rifiuta tutti", "rifiuta tutti i cookie", "rifiuto", "nega", "non accetto", "solo necessari", "solo i necessari", "accetta solo necessari", "accetta solo i necessari", "consenti solo necessari", "continua senza accettare"],
+    "ambiguous": ["salva", "salva e chiudi", "salva impostazioni", "salva le impostazioni", "salva preferenze", "salva le mie scelte", "conferma", "conferma selezione", "conferma le mie scelte"],
+    "stepInto": ["impostazioni", "impostazioni cookie", "personalizza", "gestisci", "gestisci preferenze", "gestisci le preferenze", "gestisci cookie", "più opzioni", "preferenze"],
+    "accept": ["accetta", "accetto", "accetta tutto", "accetta tutti", "accetta tutti i cookie", "acconsento", "consenti tutti", "consenti la selezione", "ho capito", "ok"]
+  },
+  "de": {
+    "reject": ["ablehnen", "alle ablehnen", "alles ablehnen", "ich lehne ab", "verweigern", "alle verweigern", "nur notwendige", "nur notwendige cookies", "nur essenzielle", "nur essenzielle cookies", "nur erforderliche", "nur notwendige akzeptieren", "weiter ohne zustimmung", "ohne zustimmung fortfahren", "nicht einwilligen"],
+    "ambiguous": ["speichern", "speichern und schließen", "einstellungen speichern", "auswahl speichern", "auswahl bestätigen", "bestätigen", "meine auswahl bestätigen", "auswahl übernehmen"],
+    "stepInto": ["einstellungen", "cookie-einstellungen", "anpassen", "verwalten", "einstellungen verwalten", "präferenzen verwalten", "mehr optionen", "individuelle einstellungen", "details anzeigen"],
+    "accept": ["akzeptieren", "alle akzeptieren", "alles akzeptieren", "zustimmen", "allen zustimmen", "ich stimme zu", "alle zulassen", "auswahl erlauben", "einverstanden", "verstanden", "ok"]
+  },
+  "nl": {
+    "reject": ["weigeren", "alles weigeren", "alle weigeren", "weiger alles", "afwijzen", "alles afwijzen", "alleen noodzakelijk", "alleen noodzakelijke", "alleen noodzakelijke cookies", "alleen functionele cookies", "doorgaan zonder accepteren", "niet akkoord"],
+    "ambiguous": ["opslaan", "opslaan en sluiten", "instellingen opslaan", "voorkeuren opslaan", "selectie opslaan", "bevestigen", "keuze bevestigen", "mijn keuze bevestigen"],
+    "stepInto": ["instellingen", "cookie-instellingen", "cookie instellingen", "aanpassen", "beheren", "voorkeuren beheren", "instellingen beheren", "meer opties", "voorkeuren"],
+    "accept": ["accepteren", "alles accepteren", "alle cookies accepteren", "akkoord", "ik ga akkoord", "toestaan", "alles toestaan", "selectie toestaan", "begrepen", "oké", "ok"]
+  },
+  "en": {
+    "reject": ["reject", "reject all", "reject all cookies", "decline", "decline all", "deny", "deny all", "refuse", "refuse all", "disagree", "i do not agree", "necessary only", "only necessary", "essential only", "only essential", "accept only necessary", "accept necessary only", "continue without accepting", "continue without agreeing", "use necessary cookies only"],
+    "ambiguous": ["save", "save and close", "save settings", "save preferences", "save selection", "save my choices", "confirm", "confirm my choices", "confirm choices", "confirm selection"],
+    "stepInto": ["settings", "cookie settings", "customize", "customise", "manage", "manage preferences", "manage settings", "manage options", "more options", "preferences", "show details"],
+    "accept": ["accept", "accept all", "accept all cookies", "agree", "i agree", "allow all", "allow selection", "got it", "ok", "okay", "i understand"]
+  },
+  "sq": {
+    "reject": ["refuzo", "refuzo të gjitha", "refuzoj", "vetëm të nevojshmet", "prano vetëm të nevojshmet", "nuk pranoj"],
+    "ambiguous": ["ruaj", "ruaj dhe mbyll", "ruaj cilësimet", "konfirmo", "konfirmo zgjedhjen"],
+    "stepInto": ["cilësimet", "cilësimet e cookies", "personalizo", "menaxho", "menaxho preferencat"],
+    "accept": ["prano", "prano të gjitha", "pranoj", "lejo të gjitha", "në rregull", "ok"]
+  },
+  "lb": {
+    "reject": ["refuséieren", "all refuséieren", "ofleenen", "all ofleenen", "nëmmen néideg", "nëmme néideg cookien"],
+    "ambiguous": ["späicheren", "astellunge späicheren", "confirméieren"],
+    "stepInto": ["astellungen", "cookie-astellungen", "upassen", "verwalten"],
+    "accept": ["akzeptéieren", "all akzeptéieren", "averstanen", "ok"]
+  },
+  "cy": {
+    "reject": ["gwrthod", "gwrthod y cyfan", "gwrthod pob cwci", "cwcis angenrheidiol yn unig", "derbyn cwcis angenrheidiol yn unig"],
+    "ambiguous": ["cadw", "cadw a chau", "cadw gosodiadau", "cadarnhau", "cadarnhau dewisiadau"],
+    "stepInto": ["gosodiadau", "gosodiadau cwcis", "rheoli dewisiadau", "addasu"],
+    "accept": ["derbyn", "derbyn y cyfan", "derbyn pob cwci", "cytuno", "iawn", "ok"]
+  },
+  "ar": {
+    "reject": ["رفض", "رفض الكل", "رفض الجميع", "رفض جميع ملفات تعريف الارتباط", "أرفض", "الضرورية فقط", "قبول الضرورية فقط", "المتابعة دون قبول"],
+    "ambiguous": ["حفظ", "حفظ وإغلاق", "حفظ الإعدادات", "حفظ التفضيلات", "تأكيد", "تأكيد الاختيار", "تأكيد اختياراتي"],
+    "stepInto": ["الإعدادات", "إعدادات ملفات تعريف الارتباط", "تخصيص", "إدارة", "إدارة التفضيلات", "خيارات إضافية", "التفضيلات"],
+    "accept": ["قبول", "قبول الكل", "قبول الجميع", "أوافق", "موافق", "السماح بالكل", "فهمت", "ok"]
+  },
+  "he": {
+    "reject": ["דחה", "דחה הכל", "דחיית הכל", "דחייה", "סרב", "סרב להכל", "הכרחיים בלבד", "רק הכרחיים", "אשר רק הכרחיים", "המשך ללא אישור"],
+    "ambiguous": ["שמור", "שמירה", "שמור וסגור", "שמור הגדרות", "שמור העדפות", "אשר בחירה", "אישור בחירה"],
+    "stepInto": ["הגדרות", "הגדרות עוגיות", "התאמה אישית", "נהל", "ניהול העדפות", "אפשרויות נוספות", "העדפות"],
+    "accept": ["אשר", "אישור", "אשר הכל", "קבל", "קבל הכל", "אני מסכים", "מסכים", "אפשר הכל", "הבנתי", "ok"]
+  },
+  "ja": {
+    "reject": ["拒否", "すべて拒否", "全て拒否", "すべて拒否する", "拒否する", "同意しない", "同意しません", "必要なもののみ", "必須のみ", "必要なcookieのみ", "必須cookieのみ許可", "必要なもののみ許可"],
+    "ambiguous": ["保存", "保存して閉じる", "設定を保存", "選択を保存", "確認", "選択を確定", "選択内容を確認"],
+    "stepInto": ["設定", "cookie設定", "クッキー設定", "カスタマイズ", "管理", "設定を管理", "詳細設定", "その他のオプション"],
+    "accept": ["同意", "同意する", "同意します", "すべて同意", "すべて許可", "全て許可", "すべて受け入れる", "受け入れる", "許可", "選択を許可", "ok"]
+  },
+  "ko": {
+    "reject": ["거부", "모두 거부", "전체 거부", "거부하기", "동의하지 않음", "필수 항목만", "필수 쿠키만", "필수만 허용", "필수 쿠키만 허용"],
+    "ambiguous": ["저장", "저장 후 닫기", "설정 저장", "선택 저장", "확인", "선택 확인", "선택 사항 확인"],
+    "stepInto": ["설정", "쿠키 설정", "사용자 지정", "관리", "환경설정 관리", "추가 옵션", "환경설정"],
+    "accept": ["동의", "모두 동의", "전체 동의", "수락", "모두 수락", "모두 허용", "선택 허용", "허용", "알겠습니다", "ok"]
+  },
+  "zh": {
+    "reject": ["拒绝", "全部拒绝", "拒绝全部", "拒绝所有", "拒绝所有cookie", "不同意", "仅必要", "仅限必要", "仅必要cookie", "仅接受必要", "仅接受必要cookie", "拒絕", "全部拒絕", "拒絕全部", "拒絕所有", "不同意", "僅必要", "僅接受必要"],
+    "ambiguous": ["保存", "保存设置", "保存并关闭", "保存选择", "确认", "确认选择", "儲存", "儲存設定", "儲存並關閉", "確認", "確認選擇"],
+    "stepInto": ["设置", "cookie设置", "自定义", "管理", "管理偏好", "管理设置", "更多选项", "偏好设置", "設定", "cookie設定", "自訂", "管理偏好設定", "更多選項"],
+    "accept": ["接受", "全部接受", "接受全部", "接受所有", "同意", "全部同意", "允许全部", "允许所有", "允許全部", "允許所有", "我知道了", "ok"]
+  },
+  "vi": {
+    "reject": ["từ chối", "từ chối tất cả", "từ chối tất cả cookie", "không đồng ý", "chỉ cần thiết", "chỉ cookie cần thiết", "chỉ chấp nhận cookie cần thiết", "chỉ chấp nhận cần thiết"],
+    "ambiguous": ["lưu", "lưu và đóng", "lưu cài đặt", "lưu lựa chọn", "xác nhận", "xác nhận lựa chọn"],
+    "stepInto": ["cài đặt", "cài đặt cookie", "tùy chỉnh", "quản lý", "quản lý tùy chọn", "thêm tùy chọn", "tùy chọn"],
+    "accept": ["chấp nhận", "chấp nhận tất cả", "đồng ý", "đồng ý tất cả", "cho phép tất cả", "tôi hiểu", "ok"]
+  },
+  "id": {
+    "reject": ["tolak", "tolak semua", "tolak semua cookie", "saya tidak setuju", "hanya yang diperlukan", "hanya cookie yang diperlukan", "terima hanya yang diperlukan", "lanjutkan tanpa menerima"],
+    "ambiguous": ["simpan", "simpan dan tutup", "simpan pengaturan", "simpan pilihan", "simpan preferensi", "konfirmasi", "konfirmasi pilihan"],
+    "stepInto": ["pengaturan", "pengaturan cookie", "sesuaikan", "kelola", "kelola preferensi", "kelola pengaturan", "opsi lainnya", "preferensi"],
+    "accept": ["terima", "terima semua", "setuju", "saya setuju", "izinkan semua", "mengerti", "oke", "ok"]
+  },
+  "ms": {
+    "reject": ["tolak", "tolak semua", "tolak semua kuki", "yang perlu sahaja", "kuki yang perlu sahaja", "terima yang perlu sahaja"],
+    "ambiguous": ["simpan", "simpan dan tutup", "simpan tetapan", "simpan pilihan", "sahkan", "sahkan pilihan"],
+    "stepInto": ["tetapan", "tetapan kuki", "sesuaikan", "urus", "urus pilihan"],
+    "accept": ["terima", "terima semua", "setuju", "saya setuju", "benarkan semua", "faham", "ok"]
+  },
+  "th": {
+    "reject": ["ปฏิเสธ", "ปฏิเสธทั้งหมด", "ไม่ยอมรับ", "เฉพาะที่จำเป็น", "ยอมรับเฉพาะที่จำเป็น", "อนุญาตเฉพาะที่จำเป็น"],
+    "ambiguous": ["บันทึก", "บันทึกการตั้งค่า", "บันทึกและปิด", "ยืนยัน", "ยืนยันตัวเลือก", "ยืนยันการเลือก"],
+    "stepInto": ["การตั้งค่า", "ตั้งค่าคุกกี้", "การตั้งค่าคุกกี้", "ปรับแต่ง", "จัดการ", "จัดการการตั้งค่า"],
+    "accept": ["ยอมรับ", "ยอมรับทั้งหมด", "ตกลง", "อนุญาตทั้งหมด", "ok"]
+  },
+  "hi": {
+    "reject": ["अस्वीकार करें", "सभी अस्वीकार करें", "सभी को अस्वीकार करें", "केवल आवश्यक", "केवल आवश्यक कुकीज़", "केवल आवश्यक स्वीकार करें"],
+    "ambiguous": ["सहेजें", "सेटिंग्स सहेजें", "सहेजें और बंद करें", "पुष्टि करें", "चयन की पुष्टि करें"],
+    "stepInto": ["सेटिंग्स", "कुकी सेटिंग्स", "अनुकूलित करें", "प्रबंधित करें", "प्राथमिकताएं प्रबंधित करें"],
+    "accept": ["स्वीकार करें", "सभी स्वीकार करें", "सहमत", "मैं सहमत हूं", "सभी की अनुमति दें", "ठीक है", "ok"]
+  }
+}

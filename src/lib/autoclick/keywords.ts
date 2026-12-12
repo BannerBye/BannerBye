@@ -35,6 +35,13 @@
  * lagen matcht — hem uitbreiden blijft zinvol voor de grootste markten.
  */
 
+import {
+  LANGPACK_REJECT,
+  LANGPACK_AMBIGUOUS,
+  LANGPACK_STEP_INTO,
+  LANGPACK_CONTEXT,
+} from './langpack.generated.ts';
+
 export const REJECT_KEYWORDS: readonly string[] = [
   // === English ===
   'reject all',
@@ -842,6 +849,7 @@ export function isRejectText(text: string): boolean {
   if (!normalized) return false;
   return (
     REJECT_KEYWORDS.includes(normalized) ||
+    LANGPACK_REJECT.includes(normalized) ||
     remoteRejectKeywords.includes(normalized)
   );
 }
@@ -888,6 +896,7 @@ export function isAmbiguousRejectText(text: string): boolean {
   if (!normalized) return false;
   return (
     matchesHyphenFolded(normalized, AMBIGUOUS_REJECT_KEYWORDS) ||
+    matchesHyphenFolded(normalized, LANGPACK_AMBIGUOUS) ||
     matchesHyphenFolded(normalized, remoteAmbiguousKeywords)
   );
 }
@@ -911,6 +920,7 @@ export function isStepIntoText(text: string): boolean {
   if (!normalized) return false;
   return (
     matchesHyphenFolded(normalized, STEP_INTO_KEYWORDS) ||
+    matchesHyphenFolded(normalized, LANGPACK_STEP_INTO) ||
     matchesHyphenFolded(normalized, remoteStepIntoKeywords)
   );
 }
@@ -925,6 +935,7 @@ export function hasCookieContext(text: string): boolean {
   const lower = text.toLowerCase();
   return (
     COOKIE_CONTEXT_WORDS.some((word) => lower.includes(word)) ||
+    LANGPACK_CONTEXT.some((word) => lower.includes(word)) ||
     remoteContextWords.some((word) => lower.includes(word))
   );
 }

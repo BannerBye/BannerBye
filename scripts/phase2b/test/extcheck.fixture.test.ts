@@ -45,6 +45,12 @@ test('extensiecheck: weigert, ziet een blijvende banner en ziet een lus', { skip
     assert.equal(ok.ran, true, ok.note);
     assert.equal(ok.bannerStill, false, 'BannerBye had "Nur notwendige Cookies akzeptieren" moeten klikken');
 
+    // botland.com.pl (12 dec 2026): Pools CookieScript-paneel, alleen
+    // "Zapisz i zamknij" met schakelaars uit — het taalpakket moet 'm klikken.
+    const pl = await checkWithExtension(`${base}/cookiescript-pl`, { ...PROFILE, locale: 'pl-PL' }, DETECT, { waitMs: 1500 });
+    assert.equal(pl.ran, true, pl.note);
+    assert.equal(pl.bannerStill, false, 'BannerBye had "Zapisz i zamknij" moeten klikken');
+
     const stuck = await checkWithExtension(`${base}/unknown-button`, PROFILE, DETECT, { waitMs: 1000 });
     assert.equal(stuck.ran, true, stuck.note);
     assert.equal(stuck.bannerStill, true, 'onbekende knop: banner hoort te blijven staan');
