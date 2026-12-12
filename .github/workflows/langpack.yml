@@ -1,0 +1,104 @@
+# Taalpakket automatisch bijwerken en live zetten (sinds 12 dec 2026).
+#
+# Robin (12 dec): uitbreidingen van het taalpakket uit dezelfde bronnen mogen
+# zonder PR live, zolang de controles groen zijn. Dit is NIET de route voor
+# woorden uit meldingen — die blijven host-scoped (phase2b) of via de review-PR.
+#
+# Wat er gebeurt:
+#   1. (wekelijks en handmatig) de nieuwste Klaro- en tarteaucitron-vertalingen
+#      ophalen en als data uitlezen;
+#   2. scripts/langpack/build.ts met alle vangrails + de unit-tests;
+#   3. is de data veranderd: commit op main van deze repo (komt mee in de
+#      volgende release);
+#   4. apply-to-rules.ts zet ontbrekende woorden puur additief in rules.json
+#      van bannerbye-landing en pusht naar main → live voor alle gebruikers.
+# Faalt een stap, dan wordt er niets gepubliceerd.
+name: langpack
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/langpack/**'
+      - 'src/lib/autoclick/keywords.ts'
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Alleen controleren, niets pushen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: langpack
+  cancel-in-progress: false
+
+jobs:
+  langpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Vendorvertalingen verversen (alleen wekelijks/handmatig)
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          pip install --quiet pyyaml
+          mkdir -p "$RUNNER_TEMP/vendor" && cd "$RUNNER_TEMP/vendor"
+          npm pack klaro@latest tarteaucitronjs@latest >/dev/null
+          for f in *.tgz; do mkdir -p "${f%.tgz}"; tar xzf "$f" -C "${f%.tgz}"; done
+          python3 -I "$GITHUB_WORKSPACE/scripts/langpack/extract_vendor.py" "$RUNNER_TEMP/vendor" "$GITHUB_WORKSPACE/scripts/langpack/data/vendor-strings.json"
+
+      - name: Taalpakket bouwen (vangrails) en testen
+        run: |
+          pnpm langpack
+          pnpm test:unit
+          pnpm compile
+
+      - name: Gewijzigde data committen op main
+        if: github.event_name != 'push' && !inputs.dry_run
+        run: |
+          set -euo pipefail
+          git add scripts/langpack/data src/lib/autoclick/langpack.generated.ts
+          if git diff --cached --quiet; then echo "geen nieuwe vendorwoorden"; exit 0; fi
+          git -c user.name='BannerBye langpack' -c user.email='hello@bannerbye.com' \
+            commit -m "langpack: vendorvertalingen ververst ($(date -u +%F))"
+          git push origin HEAD:main
+
+      - name: Landing-repo uitchecken
+        uses: actions/checkout@v5
+        with:
+          repository: BannerBye/bannerbye-landing
+          token: ${{ secrets.LANDING_REPO_TOKEN }}
+          path: landing
+
+      - name: Taalpakket in rules.json zetten (puur additief, gecontroleerd)
+        id: apply
+        run: |
+          set -euo pipefail
+          out=$(node --experimental-strip-types scripts/langpack/apply-to-rules.ts landing/rules.json)
+          echo "$out"
+          echo "added=$(echo "$out" | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "summary=$(echo "$out" | head -1)" >> "$GITHUB_OUTPUT"
+          node -e "JSON.parse(require('fs').readFileSync('landing/rules.json','utf8'))"
+
+      - name: rules.json pushen naar landing main
+        if: steps.apply.outputs.added != '0' && !inputs.dry_run
+        working-directory: landing
+        run: |
+          set -euo pipefail
+          git add rules.json
+          git -c user.name='BannerBye langpack' -c user.email='hello@bannerbye.com' \
+            commit -m "rules: taalpakket bijgewerkt — ${{ steps.apply.outputs.summary }}"
+          git push origin HEAD:main
