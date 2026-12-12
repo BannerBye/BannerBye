@@ -62,3 +62,15 @@ test('rt.pornhub.com (1 nov): leeg instellingen-paneel is nooit accept-only', ()
   const d = classifyStepPanel(det(['Accept all', 'Marketing', 'Analytics']), 'Manage', []);
   assert.notEqual(d.category, 'accept_only');
 });
+
+test('botland.com.pl (12 dec): CookieScript-CMP drukt de taalgat-stap niet meer weg', () => {
+  const d = { ...det(['Xqzv lorp', 'Mlirk dabbo', 'Plonk']), cmps: ['CookieScript'] } as DetectionResult;
+  assert.equal(classify(d).category, 'possible_language_gap');
+});
+
+test('botland.com.pl (12 dec): Poolse opslaan-knop staat in het taalpakket', async () => {
+  const { isAmbiguousRejectText, hasCookieContext } = await import('../../../src/lib/autoclick/keywords.ts');
+  assert.equal(isAmbiguousRejectText('ZAPISZ I ZAMKNIJ'), true);
+  assert.equal(isAmbiguousRejectText('Zamknij ustawienia'), false);
+  assert.equal(hasCookieContext('Ta strona używa plików cookie'), true);
+});

@@ -1,0 +1,2292 @@
+{
+ "ar": {
+  "reject": [
+   {
+    "t": "منع",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "رفض كل شيء",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "حفظ",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "تخصيص",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "سماح",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "قبول كل شيء",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "تقبل كل شيء",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "اغلاق",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "إخفاء لافتة ملفات تعريف الارتباط",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "bg": {
+  "reject": [
+   {
+    "t": "Забрани",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Забрани всички",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Запазване",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Ще избирам",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Разшреши",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Разреши всички",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "ОК, приемам всички",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Затвори",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Скриване на банера за бисквитки",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "ca": {
+  "reject": [
+   {
+    "t": "Denegar",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Denega totes les galetes",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Rebutja",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Desar",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Desa",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalitzar",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Saber-ne més",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Permetre",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Permet totes les galetes",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, acceptar totes",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Tancar",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Amaga el banner de galetes",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Accepta-les totes",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Accepta les escollides",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Accepta",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Tanca",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "zh": {
+  "reject": [
+   {
+    "t": "禁用",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "禁用",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "禁用",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "禁用",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "我拒绝",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "保存",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "保存",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "挽救",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "个性化",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "个性化",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "让我来选",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "允许",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "允许",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "好的，全部接受",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "关闭",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "隐藏 cookie 横幅",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "允许",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "允许",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "好的，全部接受",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "关闭",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "隐藏 cookie 横幅",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "照单全收",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "接受选择",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "没事的",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "密切",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "cs": {
+  "reject": [
+   {
+    "t": "Zamítnout",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Odmítnout všechny cookies",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Uložit",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "uložit",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Přizpůsobit",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Povolit",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Povolit všechny soubory cookie",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, přijmout vše",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Zavřít",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Skrýt banner souborů cookie",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "přijmout vše",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "přijmout vybrané",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "zavřít",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "da": {
+  "reject": [
+   {
+    "t": "Afvis",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Afvis alle cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Afvis",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Gem",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Gem",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Tilpas",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Læs mere",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Tillad",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tillad alle cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, accepter alle",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Luk",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Skjul cookie-banner",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Tillad alle",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Tillad udvalgte",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Ok",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Luk",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "de": {
+  "reject": [
+   {
+    "t": "Ablehnen",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Verbiete alle Cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Ich lehne ab",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Speichern",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Speichern",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalisieren",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Lassen Sie mich wählen",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Erlauben",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Erlaube alle Cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Alle akzeptieren",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Schließen",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Cookies-Banner ausblenden",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Alle akzeptieren",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Ausgewählte akzeptieren",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Das ist ok",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Schließen",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "el": {
+  "reject": [
+   {
+    "t": "Απόρριψε",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Απόρριψε όλα τα &quot;μπισκότα&quot; (cookies)",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Απόρριπτω",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Αποθήκευση",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Αποθήκευση",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Εξατομίκευση",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Περισσότερα",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Επέτρεψε",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Επέτρεψε όλα τα &quot;μπισκότα&quot; (cookies)",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, αποδοχή όλων",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Κλείσιμο",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Απόκρυψη banner cookies",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "OK",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Κλείσιμο",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "en": {
+  "reject": [
+   {
+    "t": "Deny",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Deny all cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "I decline",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Save",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Save",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalize",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Let me choose",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Allow",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Allow all cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, accept all",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Close",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Hide cookie banner",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Accept all",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Accept selected",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "That's ok",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Close",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "es": {
+  "reject": [
+   {
+    "t": "Denegar",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Denegar todas las cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Descartar todas",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Guardar",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Guardar",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizar",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Quiero elegir",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Permitir",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Permitir todas las cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, aceptar todas",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Cerrar",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Ocultar la banner de cookies",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Aceptar todas",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Aceptar seleccionadas",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "De acuerdo",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Cerrar",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "et": {
+  "reject": [
+   {
+    "t": "Keeldu",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Keela kõik küpsised",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Salvesta",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Isikupärasta",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Luba",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Luba kõik küpsised",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, nõustu kõigiga",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Sulge",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Peida küpsiste bänner",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "fi": {
+  "reject": [
+   {
+    "t": "Kiellä",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Kiellä kaikki evästeet",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Hylkää",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Tallenna",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Tallenna",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personoi",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Lue lisää",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Hyväksy",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Hyväksy kaikki evästeet",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, hyväksy kaikki",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Sulje",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Piilota evästebanneri",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Hyväksy",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Sulje",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "fr": {
+  "reject": [
+   {
+    "t": "Interdire",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Tout refuser",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Je refuse",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Enregistrer",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Enregistrer",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personnaliser",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Laissez-moi choisir",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Autoriser",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tout accepter",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Tout accepter",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Fermer",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Masquer le bandeau des cookies",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Accepter tout",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Accepter sélectionné",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "C'est bon.",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Fermer",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "hr": {
+  "reject": [
+   {
+    "t": "Zanijeci",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Odbij sve kolačiće",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Odbij",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Spremi",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Spremi",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personaliziraj",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Saznajte više",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Dopusti",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Dopusti sve kolačiće",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "U redu, prihvati sve",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Zatvori",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Sakrij banner kolačića",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "U redu",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Zatvori",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "hu": {
+  "reject": [
+   {
+    "t": "Elutasítom",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Elutasítom",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Elutasít",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Mentés",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Mentés",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Beállítások",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Tudjon meg többet",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Elfogadom",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Elfogadom az öszeset",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, elfogadom",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Bezár",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Cookie-szalag elrejtése",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Mind elfogad",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Kiválasztottat elfogad",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Elfogad",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Elvet",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "it": {
+  "reject": [
+   {
+    "t": "Blocca",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Rifiuta tutti i cookie",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Rifiuto",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Salva",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Salva",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizza",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Lasciatemi scegliere",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Consenti",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Consenti tutti i cookie",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Ok, accetta tutto",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Chiudi",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Nascondi il banner dei cookie",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Accettare tutti",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Accettare selezionato",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Va bene così",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Chiudi",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "ja": {
+  "reject": [
+   {
+    "t": "拒否",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "すべてのクッキーを拒否する",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "保存",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "カスタマイズする",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "許可",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "すべてのクッキーを許可する",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "全てに同意する",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "閉じる",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "クッキー バナーを非表示にする",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "ko": {
+  "reject": [
+   {
+    "t": "거부",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "모두 거부",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "저장하기",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "설정 변경",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "허용",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "모두 허용",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "모두 수락",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "닫기",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "쿠키 배너 숨기기",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "lb": {
+  "reject": [
+   {
+    "t": "Refuséieren",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Alles verwerfen",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Späicheren",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personaliséieren",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Erlaaben",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Alles akzeptéieren",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Alles akzeptéieren",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Zoumaachen",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Verstoppen Cookien Banner",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "lt": {
+  "reject": [
+   {
+    "t": "Atsisakyti",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Atsisakyti visų slapukų",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Išsaugoti",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Suasmeninkite",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Leisti",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Leisti visus slapukus",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Gerai, priimu visus",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Uždaryti",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Slėpti slapukų reklamjuostę",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "lv": {
+  "reject": [
+   {
+    "t": "Aizliegt",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Noraidīt visas",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Saglabāt",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Pielāgot",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Atļaut",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Pieņemt visas",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Pieņemt visu",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Aizvērt",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Aizvert sīkdatņu joslu",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "nl": {
+  "reject": [
+   {
+    "t": "Weigeren",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Weiger alle cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Ik weiger",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Opslaan",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Opslaan",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personaliseer",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Laat me kiezen",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Toestaan",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Sta alle cookies toe",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, accepteer alle",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Sluit",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Cookiesbanner verbergen",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Accepteer alle",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Geselecteerde",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Dat is oké",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Sluit",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "nb": {
+  "reject": [
+   {
+    "t": "Ikke tillat",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Nekt alle informasjonskapsler",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Avslå",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Lagre",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Opslaan",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personaliser",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Lær mer",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Tillat",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tillat alle informasjonskapsler",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, aksepter alt",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Steng",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Skjul informasjonskapselbanner",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Godtar alle",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Godtar valgt",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "OK",
+    "src": "klaro.ok"
+   }
+  ]
+ },
+ "oc": {
+  "reject": [
+   {
+    "t": "Interdire",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Interdire totes los cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Refusi",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Enregistrar",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Salvar",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizar",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Me daissar causir",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Autorizar",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Autorizar totes los cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, tot acceptar",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Tampar",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Rescondre la bandièra de cookies",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Tot acceptar",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Acceptar çò seleccionat",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Es bon",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Tampar",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "pl": {
+  "reject": [
+   {
+    "t": "Odmów",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Zablokuj wszystkie pliki cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Odmawiam",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Zapisz",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Zapisz",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizacja",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Pozwól mi wybrać",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Zezwalaj",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Zezwól na wszystkie pliki cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, akceptuję wszystko",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "zamknij",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Ukryj baner dotyczący plików cookie",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Zaakceptuj wszystkie",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Zaakceptuj wybrane",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Ok",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Zamknij",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "pt": {
+  "reject": [
+   {
+    "t": "Recusar",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Proíbe todos cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Recusar",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Guardar",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Salvar",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizar",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Deixe-me escolher",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Autorizar",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Permite todos os cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, aceitar tudo",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Fechar",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Ocultar banner de cookies",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Aceitar todos",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Aceitar selecionados",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Aceito.",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Fechar",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "ro": {
+  "reject": [
+   {
+    "t": "Refuza",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Respinge toate cookie-urile",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Renunță",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Salvare",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Salvează",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizați",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Află mai multe",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Permite",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Permiteți toate cookie-urile",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, acceptați-le pe toate",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Închide",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Ascunde bannerul cookie-urilor",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "OK",
+    "src": "klaro.ok"
+   }
+  ]
+ },
+ "ru": {
+  "reject": [
+   {
+    "t": "Не позволить",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Запретить использование cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Отклонить",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Сохранить",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Сохранить",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Персонализировать",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Настроить",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Позволить",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Разрешить использование cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Ок, все активировать",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Закрыть",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Скрыть баннер cookie",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Принять всё",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Принять выбранные",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "Принять",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Закрыть",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "sv": {
+  "reject": [
+   {
+    "t": "Förneka",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Neka alla cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Förneka",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Neka alla cookies",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Avböj",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Spara",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Spara",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Spara",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personifiera",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Personifiera",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Läs mer",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Tillåta",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tillåt alla cookie",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, acceptera allt",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Stänga",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Dölj cookies banner",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Tillåta",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tillåt alla cookie",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, acceptera allt",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Stänga",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Dölj cookies banner",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Acceptera alla",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Acceptera markerat",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "OK",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Stäng",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "sk": {
+  "reject": [
+   {
+    "t": "Odmietnúť",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Odmietnuť všetky súbory cookie",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Uložiť",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Prispôsobiť",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Povoliť",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Povoľte všetky súbory cookie",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, prijať všetko",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Zatvoriť",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Skryť banner so súbormi cookie",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "sq": {
+  "reject": [
+   {
+    "t": "Refuzo",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Refuzo të gjitha cookies",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Ruaj",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Personalizo",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Lejo",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Lejo të gjitha cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, prano të gjitha",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Mbyll",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Fshih banerin e cookies",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "tr": {
+  "reject": [
+   {
+    "t": "yasak",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Tüm çerezleri yasaklayın",
+    "src": "tarteaucitron.denyAll"
+   },
+   {
+    "t": "Reddet",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Kaydet",
+    "src": "tarteaucitron.save"
+   },
+   {
+    "t": "Kaydet",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "kişiselleştirmek",
+    "src": "tarteaucitron.personalize"
+   },
+   {
+    "t": "Daha fazla bilgi",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "izin",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Tüm çerezlere izin verin",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "evet, her şeyi kabul edin",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "kapat",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Çerez banner'ını gizle",
+    "src": "tarteaucitron.closeBanner"
+   },
+   {
+    "t": "Tamam",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Kapat",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "uk": {
+  "reject": [
+   {
+    "t": "Заборонити",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Все відхилити",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Зберегти",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Налаштувати",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Дозволити",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Все прийняти",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "Прийняти все",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Закрити",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Приховати банер cookie",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "vi": {
+  "reject": [
+   {
+    "t": "Từ chối",
+    "src": "tarteaucitron.deny"
+   },
+   {
+    "t": "Từ chối cất cả cookies",
+    "src": "tarteaucitron.denyAll"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Lưu",
+    "src": "tarteaucitron.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Cá nhân",
+    "src": "tarteaucitron.personalize"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Cho phép",
+    "src": "tarteaucitron.allow"
+   },
+   {
+    "t": "Cho phép tất cả các Cookies",
+    "src": "tarteaucitron.allowAll"
+   },
+   {
+    "t": "OK, đồng ý",
+    "src": "tarteaucitron.acceptAll"
+   },
+   {
+    "t": "Đóng",
+    "src": "tarteaucitron.close"
+   },
+   {
+    "t": "Ẩn biểu ngữ cookie",
+    "src": "tarteaucitron.closeBanner"
+   }
+  ]
+ },
+ "gl": {
+  "reject": [
+   {
+    "t": "Descartar todas",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Gardar",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Quero elixir",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "Aceptar todas",
+    "src": "klaro.acceptAll"
+   },
+   {
+    "t": "Aceptar seleccionadas",
+    "src": "klaro.acceptSelected"
+   },
+   {
+    "t": "De acordo",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Pechar",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "sr": {
+  "reject": [
+   {
+    "t": "Odbij",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Sačuvaj",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Saznajte više",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "U redu",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Zatvori",
+    "src": "klaro.close"
+   }
+  ]
+ },
+ "sr-Cyrl": {
+  "reject": [
+   {
+    "t": "Одбиј",
+    "src": "klaro.decline"
+   }
+  ],
+  "ambiguous": [
+   {
+    "t": "Сачувај",
+    "src": "klaro.save"
+   }
+  ],
+  "stepInto": [
+   {
+    "t": "Сазнајте више",
+    "src": "klaro.learnMore"
+   }
+  ],
+  "accept": [
+   {
+    "t": "У реду",
+    "src": "klaro.ok"
+   },
+   {
+    "t": "Затвори",
+    "src": "klaro.close"
+   }
+  ]
+ }
+}

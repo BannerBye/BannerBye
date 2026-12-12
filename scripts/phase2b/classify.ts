@@ -242,6 +242,23 @@ export function classify(d: DetectionResult): Classification {
     };
   }
 
+  // Dec 2026 (botland.com.pl, CookieScript in het Pools): een herkende CMP
+  // drukte hier de taalgat-stap weg. Knoppen die NIETS herkenbaars hebben
+  // (geen keyword, geen indicator, geen accept) wijzen op een taal die we
+  // missen — ook als er een CMP draait. Eerst de taalgat-generator, de
+  // CMP-naam gaat als context mee.
+  if (!hasMatchedReject && !hasAcceptOnly && d.candidates.length > 0 && (d.hasTcf || cmps.length > 0)) {
+    return {
+      category: 'possible_language_gap',
+      proposals: [],
+      reason:
+        `Banner van ${cmps.length ? cmps.join(', ') : 'een TCF-CMP'} met ${d.candidates.length} knop(pen), ` +
+        `maar geen enkele knop matcht een bekend keyword of indicatorwoord — vermoedelijk een taal die nog niet gedekt is. ` +
+        `Kandidaat voor Claude-taalherkenning.`,
+      cmps,
+    };
+  }
+
   if (d.hasTcf || cmps.length > 0) {
     return {
       category: 'tcf_or_cmp',

@@ -235,7 +235,7 @@ function emptyLanguageGapResult(note: string): LanguageGapResult {
   return { isConsentBanner: false, proposals: [], note };
 }
 
-const LANGUAGE_GAP_SYSTEM = `Je krijgt de knop-teksten van een banner op een website, in een taal die onze bestaande keyword-lijsten (Engels, Nederlands, Duits, Frans, Spaans, Italiaans, Grieks) niet dekken.
+const LANGUAGE_GAP_SYSTEM = `Je krijgt de knop-teksten van een banner op een website. Geen van die teksten staat in onze keyword-lijsten (die sinds dec 2026 een taalpakket van zo'n 50 talen bevatten) — vermoedelijk een taal of formulering die we nog missen.
 
 Twee taken, in deze volgorde:
 
@@ -244,6 +244,7 @@ Twee taken, in deze volgorde:
 2. Alleen als het wél een consent-banner is: identificeer per knop-tekst of hij een van deze betekent:
    - "reject": weigert ALLE niet-noodzakelijke cookies/tracking ondubbelzinnig (bv. "alleen noodzakelijke cookies", "weiger alles"). Dit is de belangrijkste categorie.
    - "stepInto": opent ALLEEN een instellingen-/voorkeuren-paneel, geeft zelf GEEN consent (bv. "instellingen", "meer opties", "aanpassen").
+   - "ambiguous": slaat de HUIDIGE keuze op of bevestigt die (bv. "opslaan", "opslaan en sluiten", "keuze bevestigen"). Alleen voorstellen als de knopteksten laten zien dat er categorieën met schakelaars in de banner staan (bv. "noodzakelijk", "statistiek", "marketing") — dan bewaart deze knop de standaard-uit-stand en is hij effectief weigeren. NOOIT voor knoppen die de selectie TOESTAAN of ACCEPTEREN ("selectie toestaan", "geselecteerde accepteren") — die tellen als consent.
    Knoppen die consent GEVEN (accepteren/toestaan/akkoord) noem je NOOIT — ook niet per ongeluk als "reject". Bij twijfel over een knop: laat 'm weg in plaats van te gokken.
 
 Voor elk voorstel: geef ook het genormaliseerde keyword (lowercase, spaties getrimd, geen leestekens aan begin/eind — precies zoals de knoptekst maar genormaliseerd).
@@ -253,7 +254,7 @@ ${UNTRUSTED_DATA_INSTRUCTION}
 BELANGRIJK — diakritische tekens: sommige schriften (zoals Grieks) laten in hoofdletter-UI-tekst het accent/diakritisch teken vaak weg, en lowercase()-conversie herstelt dat niet (bv. Grieks "ΔΕ ΣΥΜΦΩΝΩ" wordt "δε συμφωνω", NIET het geaccentueerde "δε συμφωνώ"). Als je zo'n taal herkent: geef in variantWithoutDiacritics ook de versie mét alle diakritische tekens weggehaald (NFD-normalisatie, combining marks strippen). Voor talen zonder dit fenomeen: laat variantWithoutDiacritics leeg.
 
 Antwoord UITSLUITEND met JSON, geen extra tekst:
-{"isConsentBanner": true|false, "detectedLanguage": "<taalnaam of ISO-code>", "proposals": [{"buttonText":"<originele tekst>","keyword":"<genormaliseerd>","list":"reject"|"stepInto","variantWithoutDiacritics":"<optioneel>"}], "note": "<korte toelichting, ook waarom je iets NIET voorstelde>"}`;
+{"isConsentBanner": true|false, "detectedLanguage": "<taalnaam of ISO-code>", "proposals": [{"buttonText":"<originele tekst>","keyword":"<genormaliseerd>","list":"reject"|"stepInto"|"ambiguous","variantWithoutDiacritics":"<optioneel>"}], "note": "<korte toelichting, ook waarom je iets NIET voorstelde>"}`;
 
 /**
  * Genereert kandidaat-keywords voor een banner in een onbekende taal.
@@ -274,7 +275,7 @@ export async function proposeLanguageGapKeywords(
     'pagina-taal (html lang-attribuut)': input.pageLang || 'onbekend',
     'banner-tekst (ingekort)': input.bannerSnippet.slice(0, 400),
     ...Object.fromEntries(
-      input.candidateTexts.slice(0, 12).map((t, i) => [`knop-tekst ${i + 1}`, t]),
+      input.candidateTexts.slice(0, 20).map((t, i) => [`knop-tekst ${i + 1}`, t]),
     ),
   });
   const userMsg = [
@@ -322,7 +323,8 @@ export async function proposeLanguageGapKeywords(
           typeof (p as Record<string, unknown>).buttonText === 'string' &&
           typeof (p as Record<string, unknown>).keyword === 'string' &&
           ((p as Record<string, unknown>).list === 'reject' ||
-            (p as Record<string, unknown>).list === 'stepInto'),
+            (p as Record<string, unknown>).list === 'stepInto' ||
+            (p as Record<string, unknown>).list === 'ambiguous'),
       )
       .map((p) => ({
         buttonText: String(p.buttonText).slice(0, 200),

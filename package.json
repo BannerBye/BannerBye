@@ -17,7 +17,9 @@
     "postinstall": "wxt prepare",
     "tcf:sample": "node --experimental-strip-types scripts/tcf-sample.ts",
     "tcf:verify": "node --experimental-strip-types scripts/tcf-verify.ts",
-    "test:unit": "node --experimental-strip-types scripts/tests/test-0419.ts"
+    "test:unit": "node --experimental-strip-types scripts/tests/test-0419.ts && node --experimental-strip-types scripts/tests/test-langpack.ts",
+    "langpack": "node --experimental-strip-types scripts/langpack/build.ts",
+    "langpack:check": "node --experimental-strip-types scripts/langpack/build.ts --check"
   },
   "dependencies": {
     "@duckduckgo/autoconsent": "^16.39.0",
