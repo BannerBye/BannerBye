@@ -39,6 +39,7 @@
  * vertelt hetzelfde. Zie EVAL_DOM_SHIMS.
  */
 
+import { findRejectButton } from './finder.ts';
 import { traceIso } from '../trace.ts';
 import { detectConsentOrPayWall } from './consent-wall.ts';
 import AutoConsent from '@duckduckgo/autoconsent';
@@ -236,6 +237,24 @@ function consentOrPayWallVisible(): boolean {
 }
 
 /**
+ * v0.4.21 (CookieScript zonder weigerknop, zoals botland.com.pl): de
+ * gebundelde regel klikt dan op "beheren" en wacht 10 s op een
+ * `#cookiescript_reject` die er niet is. Al die tijd stond laag 5 stil,
+ * terwijl die de opslaanknop ("Zapisz i zamknij", alles uit) wél kent.
+ */
+function cookieScriptWithoutReject(): boolean {
+  try {
+    return (
+      !!document.querySelector('#cookiescript_injected') &&
+      !document.querySelector('#cookiescript_reject') &&
+      findRejectButton(false) !== null
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Hoe lang de generieke auto-click (laag 5) maximaal wacht op een CMP die
  * de motor wél herkende maar waarvan de popup niet gevonden wordt. De
  * library meldt dat pad niet (geen `autoconsentDone`), dus zonder waakhond
@@ -244,6 +263,9 @@ function consentOrPayWallVisible(): boolean {
  * waitForPopup = 10 pogingen × (500 ms + popup-detectie) ≈ 5–8 s.
  */
 const CMP_DETECTED_WATCHDOG_MS = 12_000;
+
+/** Laag 3 → laag 5 (zelfde ISOLATED world): "ik doe hier niets meer". */
+export const CONSENT_RELEASED_EVENT = 'bb:consent-released';
 
 /**
  * Start de Autoconsent-laag. `onHandled` wordt één keer aangeroepen zodra een
@@ -313,7 +335,12 @@ export function startAutoconsentLayer(onHandled: () => void): void {
       if (window.__bbConsentActive) {
         traceIso('auto', 'autoconsent gave up (no popup or opt-out failed) → generic click layer released');
       }
+      const wasActive = window.__bbConsentActive === true;
       window.__bbConsentActive = false;
+      // v0.4.21: laag 5 meteen wekken. Die sloeg z'n scans over zolang wij
+      // bezig waren; op een pagina zonder verdere DOM-wijzigingen keek hij
+      // anders pas weer op z'n eigen limiet van 10 s.
+      if (wasActive) window.dispatchEvent(new Event(CONSENT_RELEASED_EVENT));
     }
   };
 
@@ -422,7 +449,20 @@ export function startAutoconsentLayer(onHandled: () => void): void {
     // Zelfde adempauze als DDG's eigen regels (wait 500) — de CMP rendert
     // z'n tweede kolom (de betaaloptie) soms net na de eerste.
     await new Promise((r) => window.setTimeout(r, WALL_CHECK_DELAY_MS));
-    if (!consentOrPayWallVisible()) return libraryOptOut();
+    if (!consentOrPayWallVisible()) {
+      // v0.4.21: zie cookieScriptWithoutReject. false = laag 5 neemt over.
+      if (cookieScriptWithoutReject()) {
+        traceIso('auto', 'autoconsent cookie-script: no reject button, save button visible → left to the click layer');
+        try {
+          consent.undoPrehide();
+        } catch {
+          // prehide-style al weg — prima.
+        }
+        release();
+        return false;
+      }
+      return libraryOptOut();
+    }
     traceIso('wall', 'autoconsent: consent-or-pay wall (pay button + consent button, no free reject) → no opt-out, left alone');
     try {
       consent.undoPrehide();
