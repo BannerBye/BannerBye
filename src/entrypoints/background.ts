@@ -42,6 +42,7 @@ import {
   markNativeGpcSeen,
 } from '@/lib/storage';
 import { normalizeHost } from '@/lib/host';
+import { injectIntoOpenTabs } from '@/lib/open-tabs';
 import type { SyncedSettings } from '@/lib/types';
 import { computeNewUnlocks, MILESTONES } from '@/lib/milestones';
 import {
@@ -869,6 +870,14 @@ export default defineBackground({
     // Direct fetch bij install — anders moet de gebruiker een dag wachten
     // op de eerste alarm-fire voor remote rules beschikbaar zijn.
     void fetchRemoteRules();
+
+    // Alleen bij een eerste installatie: bij een update draaien de oude
+    // scripts nog in open tabbladen en zou alles dubbel lopen.
+    if (details.reason === 'install') {
+      void injectIntoOpenTabs(settings).catch((err) => {
+        console.warn('[BannerBye] open tabs skipped:', err);
+      });
+    }
 
     if (details.reason === 'install' && !settings.onboardingCompleted) {
       // Welkomst-tab eenmalig openen bij eerste install.
