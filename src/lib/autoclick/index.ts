@@ -275,6 +275,7 @@ export function startAutoClick(
       if (resolved) return;
       resolved = true;
       observer?.disconnect();
+      window.removeEventListener('bb:consent-released', scheduleScan);
       window.clearTimeout(timeoutId);
       window.clearTimeout(throttleTimeoutId);
       resolve(result);
@@ -425,6 +426,10 @@ export function startAutoClick(
     // Direct proberen — knop kan al aanwezig zijn op document_idle.
     tryClick();
     if (resolved || verifying) return;
+
+    // v0.4.21: laag 3 laat los → meteen opnieuw kijken. Naam staat ook in
+    // autoconsent-layer.ts; niet importeren, dat trekt de regelbundel mee.
+    window.addEventListener('bb:consent-released', scheduleScan);
 
     observer = new MutationObserver(scheduleScan);
     observer.observe(document.documentElement, {
